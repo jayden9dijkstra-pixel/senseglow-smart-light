@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 interface FinalProductCTAProps {
   headline?: string;
@@ -8,7 +9,7 @@ interface FinalProductCTAProps {
 
 export const FinalProductCTA = ({
   headline = "Ontdek SenseGlow™",
-  subtext = "Gratis verzending NL/BE • 30 dagen retour",
+  subtext = `Gratis verzending NL/BE • ${SHORT_RETURN_TEXT}`,
   ctaLabel = "Bekijk SenseGlow",
 }: FinalProductCTAProps) => {
   const scrollToTop = () => {
@@ -40,7 +41,7 @@ export const FinalProductCTA = ({
             </div>
             <div className="flex items-center gap-2">
               <span className="text-accent-ink text-xl">✓</span>
-              <span>30 dagen retourrecht</span>
+              <span>{SHORT_RETURN_TEXT}</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="text-accent-ink text-xl">✓</span>

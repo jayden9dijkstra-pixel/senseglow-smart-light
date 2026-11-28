@@ -10,6 +10,7 @@ import { deliveryBetweenText, freeDeliveryBetweenText } from "@/lib/delivery";
 import { shopifySized } from "@/lib/shopifyImage";
 import { useOfferDate } from "@/hooks/useOfferDate";
 import { isBlackFriday } from "@/lib/blackFriday";
+import { RETURN_POLICY_TEXT } from "@/lib/purchaseTrust";
 
 /** Event dat de cookiebanner stuurt zodra een keuze is opgeslagen. */
 export const CONSENT_SAVED_EVENT = "sg:consent-saved";
@@ -70,13 +71,13 @@ const PAYMENT_METHODS = [
 
 /** Rustig blok direct onder de koopknop: bezorgdatum, gratis verzending, retourtermijn (zoals op /retourneren), betaalmethoden. */
 export function TrustLine() {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   return (
     <div className="space-y-3 rounded-2xl bg-secondary/60 p-4">
       <ul className="space-y-2 text-base text-foreground">
         <li className="flex items-center gap-3"><Truck className="h-5 w-5 flex-none text-primary" aria-hidden />{deliveryBetweenText(new Date(), locale)}</li>
         <li className="flex items-center gap-3"><Package className="h-5 w-5 flex-none text-primary" aria-hidden />{locale === "en" ? "Free shipping" : locale === "fr" ? "Livraison gratuite" : "Gratis verzending"}</li>
-        <li className="flex items-center gap-3"><RotateCcw className="h-5 w-5 flex-none text-primary" aria-hidden />{locale === "en" ? "30-day returns" : locale === "fr" ? "Retour sous 30 jours" : "30 dagen retour"}</li>
+        <li className="flex items-start gap-3"><RotateCcw className="h-5 w-5 flex-none text-primary" aria-hidden /><span>{t(RETURN_POLICY_TEXT)}</span></li>
         <li className="flex items-center gap-3"><ShieldCheck className="h-5 w-5 flex-none text-primary" aria-hidden />{locale === "en" ? "1 year extra warranty" : locale === "fr" ? "1 an de garantie supplémentaire" : "1 jaar extra garantie"}</li>
       </ul>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-foreground/10 pt-3">

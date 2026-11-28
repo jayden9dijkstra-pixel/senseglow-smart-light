@@ -57,6 +57,13 @@
       "when": 1795904758130,
       "tag": "0007_allow_validated_micro_events",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795905352582,
+      "tag": "0008_allow_restored_faq_ids",
+      "breakpoints": true
     }
   ]
 }

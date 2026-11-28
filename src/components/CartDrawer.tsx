@@ -18,6 +18,7 @@ import { trackViewCart, numericVariantId, appendClickIdsToUrl } from "@/lib/adsT
 import { formatPrice } from "@/lib/price";
 import { useI18n } from "@/i18n/I18nProvider";
 import { freeDeliveryBetweenText } from "@/lib/delivery";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 export function CartDrawer() {
   const { locale } = useI18n();
@@ -240,7 +241,7 @@ export function CartDrawer() {
                   )}
                 </Button>
 
-                <p className="text-center text-sm text-muted-foreground">Gratis verzending · 30 dagen bedenktijd · Klarna</p>
+                <p className="text-center text-sm text-muted-foreground">Gratis verzending · {SHORT_RETURN_TEXT} · Klarna</p>
               </div>
             </>
           )}

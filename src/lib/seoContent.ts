@@ -2,6 +2,7 @@
  * Centrale SEO copy per route en per producthandle.
  * Titles < ~70 tekens, descriptions 150-160 tekens.
  */
+import { RETURN_POLICY_TEXT, SHORT_RETURN_TEXT } from "./purchaseTrust";
 
 import {
   PRODUCT_HANDLE,
@@ -22,7 +23,7 @@ export interface SeoEntry {
 export const DEFAULT_SEO: SeoEntry = {
   title: "SenseGlow, slimme sensor verlichting zonder bedrading | Gratis verzending NL/BE",
   description:
-    "Sensor-gestuurde verlichting zonder elektricien of schakelaar. Oplaadbaar, eenvoudig te plaatsen. Gratis verzending NL/BE en 30 dagen retour. Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow.",
+    `Sensor-gestuurde verlichting zonder elektricien of schakelaar. Oplaadbaar, eenvoudig te plaatsen. Gratis verzending NL/BE en ${SHORT_RETURN_TEXT}. Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow.`,
 };
 
 /** SEO per route pathname (zonder trailing slash, behalve "/"). */
@@ -31,12 +32,12 @@ export const ROUTE_SEO: Record<string, SeoEntry> = {
   "/producten": {
     title: "Alle SenseGlow lampen, sensor verlichting voor elk hoekje | SenseGlow",
     description:
-      "Bekijk alle SenseGlow lampen: lichtbalken, wandlampjes en solar buitenlamp met bewegingssensor. Vanaf €24,95. Gratis verzending NL/BE, 30 dagen retour.",
+      `Bekijk alle SenseGlow lampen: lichtbalken, wandlampjes en solar buitenlamp met bewegingssensor. Vanaf €24,95. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   "/quiz": {
     title: "Welke SenseGlow past bij jou? Doe de lampenkeuzehulp | SenseGlow",
     description:
-      "Beantwoord een paar korte vragen over je ruimtes en ontvang direct een passend SenseGlow advies. 2 lampen 10%, 4+ lampen 15% korting. Gratis verzending NL/BE, 30 dagen retour.",
+      `Beantwoord een paar korte vragen over je ruimtes en ontvang direct een passend SenseGlow advies. 2 lampen 10%, 4+ lampen 15% korting. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   "/verzending": {
     title: "Verzending en levertijd, gratis bezorging in Nederland | SenseGlow",
@@ -61,7 +62,7 @@ export const ROUTE_SEO: Record<string, SeoEntry> = {
   "/retourneren": {
     title: "Retourneren, 30 dagen bedenktijd | SenseGlow",
     description:
-      "Niet tevreden? Je hebt 30 dagen bedenktijd om je SenseGlow te retourneren. Lees hier hoe je retour aanmeldt, terugbetaling ontvangt en producten omruilt.",
+      RETURN_POLICY_TEXT,
   },
   "/over": {
     title: "Over SenseGlow, waarom wij sensorverlichting maken | SenseGlow",
@@ -105,27 +106,27 @@ export const PRODUCT_SEO: Record<string, SeoEntry> = {
   [WAVE_PRODUCT_HANDLE]: {
     title: "SenseGlow Wave™, sensor lichtbalk 30/50cm | Vanaf €24,95",
     description:
-      "Wave sensor lichtbalk, springt aan bij beweging, USB-C oplaadbaar en magnetisch te plaatsen. Vanaf €24,95. Gratis verzending NL/BE, 30 dagen retour.",
+      `Wave sensor lichtbalk, springt aan bij beweging, USB-C oplaadbaar en magnetisch te plaatsen. Vanaf €24,95. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   [PRODUCT_HANDLE]: {
     title: "SenseGlow Ambient Motion Bar, sensor sfeerlicht 20/30/40cm",
     description:
-      "Ambient Motion Bar geeft warm sfeerlicht zodra je beweegt. Draadloos, oplaadbaar en zo geplakt. Vanaf €24,95. Gratis verzending NL/BE, 30 dagen retour.",
+      `Ambient Motion Bar geeft warm sfeerlicht zodra je beweegt. Draadloos, oplaadbaar en zo geplakt. Vanaf €24,95. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   [FLEX_PRODUCT_HANDLE]: {
     title: "SenseGlow Flex™, bureaulamp met touch en USB-C | Zwart of Wit",
     description:
-      "Flex bureaulamp met touchbediening, traploos dimbaar en USB-C oplaadbaar. Verkrijgbaar in zwart of wit. Gratis verzending NL/BE, 30 dagen retour.",
+      `Flex bureaulamp met touchbediening, traploos dimbaar en USB-C oplaadbaar. Verkrijgbaar in zwart of wit. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   [LANTERN_PRODUCT_HANDLE]: {
     title: "SenseGlow Solar Lantern™, solar buitenlamp met bewegingssensor",
     description:
-      "Solar Lantern laadt overdag op zon en licht 's avonds op bij beweging. Weerbestendig, geen bedrading nodig. Gratis verzending NL/BE, 30 dagen retour.",
+      `Solar Lantern laadt overdag op zon en licht 's avonds op bij beweging. Weerbestendig, geen bedrading nodig. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
   [STEP_PRODUCT_HANDLE]: {
     title: "SenseGlow Wall Lamp™, draadloze LED wandlampjes (4 of 8 pack)",
     description:
-      "Draadloze LED wandlampjes met bewegingssensor voor trap, gang en kast. Verkrijgbaar als 4 of 8 pack. Gratis verzending NL/BE, 30 dagen retour.",
+      `Draadloze LED wandlampjes met bewegingssensor voor trap, gang en kast. Verkrijgbaar als 4 of 8 pack. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
   },
 };
 

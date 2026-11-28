@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Lantern™ product configuration
  * Handle: solar-led-wall-lamp-with-motion-sensor-waterproof-tungsten-wire-bulb-for-outdoor-garden-decoration2026-03-08-17-16-37
@@ -161,7 +162,7 @@ export const LANTERN_FAQS = [
 
 export const LANTERN_FINAL_CTA = {
   headline: "Light your home, effortlessly.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Lantern™",
 };
 

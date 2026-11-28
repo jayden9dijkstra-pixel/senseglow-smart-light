@@ -20,6 +20,11 @@ describe.skipIf(!live)("live micro-event validation", () => {
   it("rejects unknown event names", async () => {
     expect((await insert({ event_type: "unregistered" })).status).toBe(401);
   });
+  for (const question_id of ["drilling", "activation", "batteries"]) {
+    it(`allows restored FAQ id ${question_id}`, async () => {
+      expect((await insert({ event_type: "faq_open", question_id })).status).toBe(201);
+    });
+  }
   it("rejects arbitrary question identifiers", async () => {
     expect((await insert({ event_type: "faq_open", question_id: "arbitrary-user-input" })).status).toBe(401);
   });

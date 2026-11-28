@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Arc™ product configuration
  * Handle: aluminium-led-wall-lamp-ip65-waterproof-8w-12w-outdoor-garden-lighting2026-02-20-02-48-52
@@ -170,7 +171,7 @@ export const ARC_FAQS = [
 
 export const ARC_FINAL_CTA = {
   headline: "Upgrade your exterior.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Arc™",
 };
 

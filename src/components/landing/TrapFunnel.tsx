@@ -14,6 +14,7 @@ import { DeferredLamp3D } from "@/components/product/DeferredLamp3D";
 import { SetUnitPrice } from "@/components/product/SetUnitPrice";
 import { lampsInSet } from "@/lib/productBlueprint";
 import { supportsUsbCharging } from "@/lib/productQuestions";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 import { ChoiceCards, FunnelGallery, FunnelTitle, GlowButton, Highlights, Pills, PriceRow, RiskBlock, partsOf, type Img, type Variant } from "@/components/product/FunnelBuy";
 
 const WALL_LAMP_3D = "https://cdn.shopify.com/s/files/1/0964/9497/7322/files/senseglow-wall-lamp-3d.glb";
@@ -215,7 +216,7 @@ export function TrapFunnel({ page, product, jsonLd }: { page: LandingPage; produ
 
         <section className="night-glow mt-16 rounded-3xl p-8 text-center text-[#FFF8EF] md:mt-24 md:p-14">
           <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">Nooit meer in het donker de trap op</h2>
-          <p className="mx-auto mt-2 max-w-md text-base text-white/80">Bestel vandaag, betaal achteraf met Klarna en probeer het 30 dagen.</p>
+          <p className="mx-auto mt-2 max-w-md text-base text-white/80">Achteraf betalen met Klarna · {SHORT_RETURN_TEXT}.</p>
           <button
             type="button"
             onClick={() => document.getElementById("kopen")?.scrollIntoView({ behavior: "smooth" })}

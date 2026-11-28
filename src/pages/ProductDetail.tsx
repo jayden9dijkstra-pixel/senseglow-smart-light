@@ -4,6 +4,9 @@ import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { trackViewItem, numericVariantId } from "@/lib/adsTracking";
 import { trackSiteEvent } from "@/lib/siteAnalytics";
 import { ProductQuestions } from "@/components/product/ProductQuestions";
+import { productQuestions, productFaqSchema } from "@/lib/productQuestions";
+import { useOfferDate } from "@/hooks/useOfferDate";
+import { useI18n } from "@/i18n/I18nProvider";
 import { SAFETY_ADVICE, SAFETY_SOURCE } from "@/lib/safetyCopy";
 import { STEP_PRODUCT_HANDLE } from "@/lib/productConfig";
 
@@ -40,6 +43,8 @@ import {
 
 
 const ProductDetail = () => {
+  const now = useOfferDate();
+  const { locale, t } = useI18n();
   const { handle } = useParams<{ handle: string }>();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -135,9 +140,11 @@ const ProductDetail = () => {
       ? product.node.description.slice(0, 158)
       : DEFAULT_SEO.description);
 
+  const faqs = productQuestions(product?.node.descriptionHtml, now, locale, t);
   const jsonLd = product
     ? [
         productSchema(product, { path, description: seoDescription }),
+        productFaqSchema(faqs),
         breadcrumbSchema([
           { name: "Home", path: "/" },
           { name: "Producten", path: "/producten" },
@@ -182,7 +189,6 @@ const ProductDetail = () => {
 
   const blueprint = blueprintFor(handle);
   const specs = specsFromDescription(product.node.description);
-  const faqs = blueprint?.faqs ?? getProductFaqs(content?.faqs);
   const hasReviews = reviewsFor(handle).length > 0;
   const anchorLinks = [
     { id: "kopen", label: "Kopen" },
@@ -213,7 +219,7 @@ const ProductDetail = () => {
             <AmbientCompare />
             <AmbientTiles />
             <div className="mx-auto max-w-3xl space-y-10">
-              <ProductQuestions descriptionHtml={product.node.descriptionHtml} />
+              <ProductQuestions descriptionHtml={product.node.descriptionHtml} faqs={faqs} />
               <AskUs />
               <Button
                 onClick={() => addRef.current?.()}
@@ -252,7 +258,7 @@ const ProductDetail = () => {
           <SpecTiles rows={specs} />
           <BehindSenseGlow />
           {handle === STEP_PRODUCT_HANDLE && <p className="text-base text-foreground/80">{SAFETY_ADVICE} <a href={SAFETY_SOURCE} target="_blank" rel="noopener noreferrer" className="text-primary underline">bron: VeiligheidNL</a></p>}
-          <ProductQuestions descriptionHtml={product.node.descriptionHtml} />
+          <ProductQuestions descriptionHtml={product.node.descriptionHtml} faqs={faqs} />
           <div className="space-y-3">
             <AskUs />
             <p className="text-base text-foreground/80">{TRADE_NAME_LINE}</p>

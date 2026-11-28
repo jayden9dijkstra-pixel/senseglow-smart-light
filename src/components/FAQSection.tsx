@@ -6,13 +6,14 @@ import {
 } from "@/components/ui/accordion";
 import { Shield, Truck, RotateCcw } from "lucide-react";
 import { HOME_FAQS } from "@/lib/homeContent";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 const faqs = HOME_FAQS;
 
 const trustIcons = [
   { icon: Shield, text: "Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow" },
   { icon: Truck, text: "Gratis verzending" },
-  { icon: RotateCcw, text: "30 dagen retour" },
+  { icon: RotateCcw, text: SHORT_RETURN_TEXT },
 ];
 
 export const FAQSection = ({ showTrust = true }: { showTrust?: boolean }) => {

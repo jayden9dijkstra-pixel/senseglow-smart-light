@@ -6,6 +6,7 @@ import { DELIVERY_TEXT } from "./delivery";
 import { WARRANTY_TEXT } from "./productFaqs";
 import { LANTERN_PRODUCT_HANDLE } from "./productConfig";
 import { OFFER_TEXT, isOfferProduct } from "./quantityOffer";
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 
 export const WHY_HEADING = "Waarom SenseGlow";
 export const WHY_CONTACT_TEXT = "Nederlandse klantenservice via de contactpagina";
@@ -18,7 +19,7 @@ export function whyItems(handles: string[]): string[] {
   return [
     "Gratis verzending naar Nederland en België",
     DELIVERY_TEXT,
-    "30 dagen retour",
+    SHORT_RETURN_TEXT,
     WARRANTY_TEXT,
     ...(usbC ? ["Opladen via USB-C"] : []),
     ...(handles.some(isOfferProduct) ? [OFFER_TEXT] : []),

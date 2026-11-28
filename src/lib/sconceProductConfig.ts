@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Sconce™, Draadloze wandlamp set (set van 2)
  */
@@ -57,7 +58,7 @@ export const SCONCE_FAQS = [
 
 export const SCONCE_FINAL_CTA = {
   headline: "Sfeer in elke kamer, zonder gereedschap.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Sconce™",
 };
 

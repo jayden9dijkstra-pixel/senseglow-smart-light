@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 export const VoetCTA = () => {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ export const VoetCTA = () => {
             Klaar om te beginnen?
           </h2>
           <p className="text-base text-foreground/75 max-w-md mx-auto">
-            Vier producten. Eén plek. Gratis verzending, 30 dagen retour.
+            Vier producten. Eén plek. Gratis verzending, {SHORT_RETURN_TEXT}.
           </p>
           <div className="flex flex-col items-center gap-4">
             <Button

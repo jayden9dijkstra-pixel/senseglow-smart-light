@@ -46,8 +46,8 @@ describe("nieuwe landingspagina's", () => {
     expect(directOfferImage(null, [first])).toBe(first);
   });
   it("de compacte vertrouwensregel gebruikt dezelfde concrete bezorgdatums", () => {
-    expect(trapDirectTrust(new Date(2026, 10, 4))).toBe("Verwachte levering: vr 13 nov – di 24 nov · 30 dagen retour");
-    expect(trapDirectTrust(new Date(2026, 10, 13))).toBe("Verwachte levering: di 24 nov – do 3 dec · 30 dagen retour");
+    expect(trapDirectTrust(new Date(2026, 10, 4))).toBe("Verwachte levering: vr 13 nov – di 24 nov · 30 dagen retour (retourkosten voor jou)");
+    expect(trapDirectTrust(new Date(2026, 10, 13))).toBe("Verwachte levering: di 24 nov – do 3 dec · 30 dagen retour (retourkosten voor jou)");
   });
   it("/keukenverlichting bestaat met Ambient Motion Bar", () => {
     expect(getLandingPage("/keukenverlichting")!.offers[0].handle).toBe(PRODUCT_HANDLE);

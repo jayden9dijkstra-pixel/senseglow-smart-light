@@ -6,6 +6,7 @@ import { formatPrice, higherCompareAt } from "@/lib/price";
 import { SetUnitPrice } from "./SetUnitPrice";
 import { lampsInSet } from "@/lib/productBlueprint";
 import { supportsUsbCharging } from "@/lib/productQuestions";
+import { RETURN_POLICY_TEXT } from "@/lib/purchaseTrust";
 import { useI18n } from "@/i18n/I18nProvider";
 import { deliveryBetweenText } from "@/lib/delivery";
 import { responsiveImg } from "@/lib/shopifyImage";
@@ -215,7 +216,7 @@ export function RiskBlock() {
   return (
     <ul className="lift space-y-2 rounded-3xl bg-white p-5 text-base text-foreground">
       <li className="flex gap-3"><Truck aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>{deliveryBetweenText(now, locale)} · Gratis verzending</span></li>
-      <li className="flex gap-3"><RotateCcw aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>Niet tevreden? 30 dagen bedenktijd. Terugsturen naar ons adres in Nederland: je betaalt alleen de Nederlandse verzendkosten.</span></li>
+      <li className="flex gap-3"><RotateCcw aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>{RETURN_POLICY_TEXT}</span></li>
       <li className="flex gap-3"><ShieldCheck aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>1 jaar extra garantie bovenop je wettelijke garantie</span></li>
       <li className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <span className="rounded bg-[#FFB3C7] px-1.5 py-0.5 text-sm font-bold text-[#0B051D]">Klarna</span>

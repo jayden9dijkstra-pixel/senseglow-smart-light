@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Flex™ product configuration
  * Handle: night-light-led-usb-rechargeable-lamp-hanging-magnetic-desk-lamp-stepless-dimming-cabinet-closet-wardrobe-table-lamp2026-03-08-17-16-36
@@ -168,7 +169,7 @@ export const FLEX_FAQS = [
 
 export const FLEX_FINAL_CTA = {
   headline: "Take control of your light.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Flex™",
 };
 

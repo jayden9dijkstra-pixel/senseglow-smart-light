@@ -4,7 +4,7 @@
  */
 import { BLUEPRINT, type Faq } from "./productBlueprint";
 import { PRODUCT_HANDLE } from "./productConfig";
-import { RETURN_DAYS } from "./purchaseTrust";
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 
 export const AMBIENT_EYEBROW = "Oplaadbaar via USB-C: nooit meer batterijen vervangen";
 export const AMBIENT_PROMISE = "Aan als je eraan komt, uit als je weg bent. Voor trap, gang, kast en onder het bed.";
@@ -56,7 +56,7 @@ export const AMBIENT_FEATURES = [
 
 export const AMBIENT_WHY_SENSEGLOW = [
   "Oplaadbaar in plaats van batterijen",
-  `${RETURN_DAYS} dagen retour`,
+  SHORT_RETURN_TEXT,
   "Veilig betalen met iDEAL, Klarna, Visa, Mastercard en PayPal",
   "Nederlandse klantenservice",
 ];
@@ -72,7 +72,7 @@ export const AMBIENT_COMPARE = {
   ],
 };
 
-export const AMBIENT_TILES = ["USB-C", "120° sensor", "3 standen", `${RETURN_DAYS} dagen retour`];
+export const AMBIENT_TILES = ["USB-C", "120° sensor", "3 standen", SHORT_RETURN_TEXT];
 
 /** Bestaande Ambient-FAQ plus de batterijvraag. 'Blijft hij uit bij daglicht?' staat niet in Shopify, dus weggelaten. */
 export const AMBIENT_FAQS: Faq[] = [

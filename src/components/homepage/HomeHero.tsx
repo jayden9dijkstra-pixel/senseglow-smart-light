@@ -4,6 +4,7 @@ import { STEP_PRODUCT_HANDLE } from "@/lib/productConfig";
 import { formatPrice } from "@/lib/price";
 import { responsiveImg } from "@/lib/shopifyImage";
 import { useI18n } from "@/i18n/I18nProvider";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 /**
  * Homepage-hero: één product, één belofte. Nachtfoto van de trap als beeld, prijs uit Shopify
@@ -43,7 +44,7 @@ export function HomeHero({ products }: { products: ShopifyProduct[] }) {
               Alle producten
             </a>
           </div>
-          <p className="text-sm font-semibold text-[#FFF8EF]/70">Gratis verzending in NL en BE · 30 dagen geld terug · Achteraf betalen met Klarna</p>
+          <p className="text-sm font-semibold text-[#FFF8EF]/70">Gratis verzending in NL en BE · {SHORT_RETURN_TEXT} · Achteraf betalen met Klarna</p>
         </div>
         <div className="order-1 md:order-2">
           {hero ? (

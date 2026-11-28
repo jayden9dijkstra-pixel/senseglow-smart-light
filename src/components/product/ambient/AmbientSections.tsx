@@ -10,7 +10,7 @@ import { isBlackFriday } from "@/lib/blackFriday";
 import { useOfferDate } from "@/hooks/useOfferDate";
 import { formatPrice } from "@/lib/price";
 import { shopifySized } from "@/lib/shopifyImage";
-import { RETURN_DAYS } from "@/lib/purchaseTrust";
+import { RETURN_POLICY_TEXT, SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 import {
   AMBIENT_COMPARE, AMBIENT_FEATURES, AMBIENT_SPECS, AMBIENT_STEPS, AMBIENT_TILES,
   AMBIENT_WHY_PRODUCT, AMBIENT_WHY_SENSEGLOW, type Cell,
@@ -58,7 +58,7 @@ export function AmbientBelowButton() {
         <DeliveryEstimate />
         <p className="flex items-start gap-2 text-sm text-muted-foreground">
           <RotateCcw className="mt-0.5 h-4 w-4 flex-shrink-0 text-primary" aria-hidden />
-          <Link to={localizePath("/retourneren")} className="hover:underline">{`${RETURN_DAYS} dagen retour`}</Link>
+          <Link to={localizePath("/retourneren")} className="hover:underline">{SHORT_RETURN_TEXT}</Link>
         </p>
       </div>
       <GoogleReviewLine />
@@ -83,7 +83,7 @@ export function AmbientBelowButton() {
           <AccordionTrigger className="min-h-12 py-3 text-left text-base font-semibold hover:no-underline">Verzending en retour</AccordionTrigger>
           <AccordionContent className="space-y-2 pb-4 text-base text-foreground/85">
             <p>Levering in 7-14 werkdagen. Verzending naar Nederland en België is gratis.</p>
-            <p>{`${RETURN_DAYS} dagen retour, bovenop je wettelijke 14 dagen. Mail naar support@senseglow.shop met je bestelnummer.`}</p>
+            <p>{RETURN_POLICY_TEXT}</p>
             <p><Link to={localizePath("/retourneren")} className="text-primary underline underline-offset-4">Lees meer over retourneren</Link></p>
           </AccordionContent>
         </AccordionItem>

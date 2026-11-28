@@ -2,9 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, typ
 import { useLocation, useNavigate } from "react-router-dom";
 import en from "./en.json";
 import fr from "./fr.json";
+import { returnAwareDictionary, translateReturnFragments } from "@/lib/purchaseTrust";
 
 export type Locale = "nl" | "en" | "fr";
-const dictionaries: Record<Exclude<Locale, "nl">, Record<string, string>> = { en, fr };
+const dictionaries: Record<Exclude<Locale, "nl">, Record<string, string>> = { en: returnAwareDictionary(en, "en"), fr: returnAwareDictionary(fr, "fr") };
 const LocaleContext = createContext<{
   locale: Locale;
   t: (text: string) => string;
@@ -43,7 +44,7 @@ export function translateStatic(text: string): string {
   if (typeof document === "undefined") return text;
   const lang = document.documentElement.lang;
   if (lang !== "en" && lang !== "fr") return text;
-  return dictionaries[lang][text] || text;
+  return translateReturnFragments(dictionaries[lang][text] || text, lang);
 }
 
 /** Bezoeker komt via een advertentie of een externe verwijzer binnen. */
@@ -66,7 +67,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const locale = localeFromPath(location.pathname);
-  const t = useCallback((text: string) => locale === "nl" ? text : dictionaries[locale][text] || text, [locale]);
+  const t = useCallback((text: string) => locale === "nl" ? text : translateReturnFragments(dictionaries[locale][text] || text, locale), [locale]);
   const localizePath = useCallback((path: string, localeOverride = locale) => addLocale(path, localeOverride), [locale]);
   const setLocale = useCallback((next: Locale) => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, next);

@@ -1,9 +1,6 @@
 import { deliveryBetweenText } from "./delivery";
-import { RETURN_DAYS } from "./purchaseTrust";
+import { RETURN_POLICY_TEXT, RETURN_TRANSLATIONS } from "./purchaseTrust";
 import { removeFallStatistics } from "./safetyCopy";
-
-/** Verbatim card text from /retourneren; shared with the policy page. */
-export const RETURN_COST_TEXT = "Je stuurt terug naar ons adres in Kimswerd en betaalt alleen de Nederlandse verzendkosten. Defect of verkeerd geleverd? Dan betalen wij.";
 
 export interface SourceQuestion { id: string; question: string; answer: string; returnsLink?: boolean }
 
@@ -20,22 +17,36 @@ export function supportsUsbCharging(html: string | null | undefined): boolean {
   return descriptionBlocks(html).some((s) => /USB[-\s]?C/i.test(s) || (/oplaadbaar/i.test(s) && !/zon|solar/i.test(s)));
 }
 
-export function productQuestions(html: string | null | undefined, now = new Date(), locale = "nl"): SourceQuestion[] {
+export function productQuestions(html: string | null | undefined, now = new Date(), locale = "nl", translate: (text: string) => string = (s) => s): SourceQuestion[] {
   const blocks = descriptionBlocks(html);
   const questions: SourceQuestion[] = [];
   const add = (id: string, question: string, answer: string | undefined) => {
     if (answer) questions.push({ id, question, answer });
   };
-  add("mounting", "Hoe bevestig ik hem?", blocks.find((s) => /bevestiging:|montage:/i.test(s))
+  add("mounting", "Hoe bevestig ik hem?", blocks.find((s) => /^Bevestiging:|^Montage:/i.test(s))
     ?? blocks.find((s) => /schroeven/i.test(s)));
+  const noDrilling = blocks.find((s) => /geen boren|zonder boren|geen gereedschap/i.test(s));
+  const drilling = noDrilling ?? blocks.find((s) => /magneet \+ plakstrip/i.test(s));
+  add("drilling", "Moet ik boren?", drilling ? `Nee. ${drilling}` : undefined);
   add("charging", "Hoe laad ik hem op?", blocks.find((s) => /^Voeding:.*USB[-\s]?C/i.test(s))
     ?? blocks.find((s) => /USB[-\s]?C.*oplaadbaar|oplaadbaar.*USB[-\s]?C/i.test(s))
     ?? blocks.find((s) => /laadt.*zonnepaneel/i.test(s)));
   add("daylight", "Gaat hij overdag ook aan?", blocks.find((s) => /uit bij daglicht|bij daglicht.*uit/i.test(s)));
-  add("delivery", "Wanneer wordt het geleverd?", `${deliveryBetweenText(now, locale)}. Verzending naar Nederland en België is gratis.`);
+  const activation = blocks.find((s) => /gaat aan.*uit|gaan aan.*uit|gaat.*aan.*—.*uit/i.test(s))
+    ?? (blocks.some((s) => /bewegingssensor/i.test(s)) ? blocks.find((s) => /lichtmodi:.*aan bij beweging/i.test(s)) : undefined);
+  add("activation", "Wanneer gaat hij aan?", activation);
+  const usb = blocks.find((s) => /USB[-\s]?C/i.test(s) && /oplaadbaar/i.test(s))
+    ?? blocks.find((s) => /USB[-\s]?C/i.test(s) && /opladen|voeding:/i.test(s));
+  add("batteries", "Moet ik batterijen vervangen?", usb ? `Nee. ${usb}` : undefined);
+  add("delivery", "Wanneer wordt het geleverd?", `${deliveryBetweenText(now, locale)}. ${translate("Verzending naar Nederland en België is gratis.")}`);
   add("damage", "Wat als er iets beschadigd aankomt?", "Mail ons met een foto via support@senseglow.shop, dan lossen we het op.");
-  questions.push({ id: "returns", question: "Kan ik retourneren?", answer: `${RETURN_DAYS} dagen retour. Bovenop je wettelijke 14 dagen. ${RETURN_COST_TEXT}`, returnsLink: true });
-  return questions;
+  questions.push({ id: "returns", question: "Kan ik retourneren?", answer: RETURN_POLICY_TEXT, returnsLink: true });
+  return questions.map((q) => ({ ...q, question: translate(q.question), answer: q.id === "delivery" ? q.answer : q.id === "returns" && (locale === "en" || locale === "fr") ? RETURN_TRANSLATIONS[locale][RETURN_POLICY_TEXT] : translate(q.answer) }));
+}
+
+/** Same ordered FAQ data drives visible answers, static HTML and structured data. */
+export function productFaqSchema(questions: SourceQuestion[]) {
+  return { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: questions.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })) };
 }
 
 export function boxContents(html: string | null | undefined): string[] {

@@ -1,4 +1,5 @@
 import { Wrench, BatteryCharging, Magnet, ShieldCheck } from "lucide-react";
+import { SHORT_RETURN_TEXT } from "@/lib/purchaseTrust";
 
 const items = [
   {
@@ -18,7 +19,7 @@ const items = [
   },
   {
     icon: ShieldCheck,
-    title: "Extra garantie + 30 dagen retour",
+    title: `Extra garantie + ${SHORT_RETURN_TEXT}`,
     body: "Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow. Iets niet zoals het hoort? Mail support@senseglow.shop, wij sturen een vervanger of geven je geld terug.",
   },
 ];

@@ -2,6 +2,7 @@
  * Homepage-teksten. Eén bron voor de React-componenten en scripts/prerender.ts,
  * zodat de server-HTML altijd dezelfde tekst bevat als de pagina.
  */
+import { RETURN_POLICY_TEXT, SHORT_RETURN_TEXT } from "./purchaseTrust";
 
 export const HOME_HERO = {
   eyebrow: "SenseGlow, draadloze sensorverlichting",
@@ -74,7 +75,7 @@ export const HOME_PILLARS = [
     body: "Magnetische bevestiging betekent: kamer uit, lamp in de tas. Geen gaten, geen sporen.",
   },
   {
-    title: "Extra garantie + 30 dagen retour",
+    title: `Extra garantie + ${SHORT_RETURN_TEXT}`,
     body: "Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow. Iets niet zoals het hoort? Mail support@senseglow.shop, wij sturen een vervanger of geven je geld terug.",
   },
 ];
@@ -84,7 +85,7 @@ export const HOME_STORY = {
   paragraphs: [
     "Niet pas nadat je een installateur hebt gebeld. Niet pas na een aannemer of een wand opengebroken voor bekabeling. SenseGlow is gestart vanuit één observatie: de slimste verlichting die online verkocht wordt, komt te zelden in Nederlandse huizen terecht. Te ingewikkeld, slecht vertaald, of gewoon niet gemaakt voor de markt hier.",
     "Onze rol is niet uitvinden. Onze rol is selecteren. We kiezen lampen die in een Nederlands huis werken: zonder elektricien, zonder app-instellingen, zonder gedoe. Vier producten, elk voor een ander probleem of moment. Geen catalogus van tweehonderd verschillende modellen waar je in verdwaalt.",
-    "Vanuit Friesland brengen we ze naar jou, met Nederlandse klantenservice en 30 dagen bedenktijd. Veiligheid en sfeer in één lamp. Dat is alles wat we doen.",
+    `Vanuit Friesland brengen we ze naar jou, met Nederlandse klantenservice en ${SHORT_RETURN_TEXT}. Veiligheid en sfeer in één lamp. Dat is alles wat we doen.`,
   ],
 };
 
@@ -117,6 +118,6 @@ export const HOME_FAQS = [
   {
     question: "Mag ik retourneren als het niet bevalt?",
     answer:
-      "Ja, 30 dagen lang, zonder opgaaf van reden. Je stuurt het product in originele staat terug naar Tolheksleane 4A, 8821 MD Kimswerd (post- en retouradres); je betaalt alleen de Nederlandse verzendkosten voor het terugsturen, en bij een defect of verkeerde levering betalen wij. Je krijgt binnen 14 dagen je geld terug.",
+      RETURN_POLICY_TEXT,
   },
 ];

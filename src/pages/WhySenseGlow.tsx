@@ -3,6 +3,7 @@ import { Award, Brush, MessageCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageLayout } from "@/components/layout/PageLayout";
 import whyLandscapeAsset from "@/assets/wave-landscape-why.png.asset.json";
+import { RETURN_POLICY_TEXT } from "@/lib/purchaseTrust";
 
 const PILLARS = [
   {
@@ -13,7 +14,7 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: "Garantie",
-    body: "Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow. 30 dagen retour; de verzendkosten voor het terugsturen zijn voor jou, behalve bij een defect of verkeerde levering.",
+    body: `Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow. ${RETURN_POLICY_TEXT}`,
   },
   {
     icon: MessageCircle,

@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Wave™ product configuration
  */
@@ -131,6 +132,6 @@ export const WAVE_FAQS = [
 
 export const WAVE_FINAL_CTA = {
   headline: "Upgrade your lighting.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Wave™",
 };

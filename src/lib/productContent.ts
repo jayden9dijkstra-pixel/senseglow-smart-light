@@ -2,6 +2,7 @@
  * Per-product page content for SenseGlow.
  * Keyed by Shopify product handle.
  */
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 import {
   PRODUCT_HANDLE,
   WAVE_PRODUCT_HANDLE,
@@ -29,7 +30,7 @@ export interface ProductPageContent {
   finalCta: { headline: string; subtext: string; cta: string };
 }
 
-const TRUST_SUBTEXT = "Gratis verzending NL/BE • 30 dagen retour • Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow";
+const TRUST_SUBTEXT = `Gratis verzending NL/BE • ${SHORT_RETURN_TEXT} • Naast je wettelijke garantie: 1 jaar extra functionele garantie van SenseGlow`;
 
 // ─── Ambient Motion Bar ────────────────────────────────
 const AMBIENT: ProductPageContent = {

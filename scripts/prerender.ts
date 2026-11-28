@@ -37,7 +37,7 @@ import { getProductFaqs, SHIPPING_RETURNS } from "../src/lib/productFaqs";
 import { blueprintFor } from "../src/lib/productBlueprint";
 import { lampsInSet } from "../src/lib/productBlueprint";
 import { setUnitPrice } from "../src/lib/setUnitPrice";
-import { productQuestions, boxContents, supportsUsbCharging } from "../src/lib/productQuestions";
+import { productQuestions, productFaqSchema, boxContents, supportsUsbCharging, type SourceQuestion } from "../src/lib/productQuestions";
 import { removeFallStatistics, SAFETY_ADVICE, SAFETY_SOURCE } from "../src/lib/safetyCopy";
 import { HOME_HERO, HOME_HERO_PRODUCT, HOME_TILES, HOME_TILES_HEADING, HOME_TILES_SUBTITLE, HOME_PILLARS, HOME_PILLARS_HEADING, HOME_STORY, HOME_FAQS, homeTileImage, tileHandle } from "../src/lib/homeContent";
 import React, { createElement, type ComponentType } from "react";
@@ -54,16 +54,16 @@ import { PlacementGuideContent } from "../src/pages/content/PlacementGuideConten
 import { hasPlacementGuideBonus, PLACEMENT_GUIDE_BONUS, PLACEMENT_GUIDE_PATH } from "../src/lib/placementGuide";
 import { FOOTER_BUSINESS_LINE } from "../src/lib/businessInfo";
 import { BehindSenseGlow } from "../src/components/product/BehindSenseGlow";
-import { SUPPORT_TRUST } from "../src/lib/purchaseTrust";
+import { SUPPORT_TRUST, returnAwareDictionary, translateReturnFragments } from "../src/lib/purchaseTrust";
 import { GOOGLE_REVIEW, googleRatingLabel, googleReviewAttribution, googleReviewText } from "../src/lib/googleReviews";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
 
 type Locale = "nl" | "en" | "fr";
-const DICTS: Record<Exclude<Locale, "nl">, Record<string, string>> = { en, fr };
+const DICTS: Record<Exclude<Locale, "nl">, Record<string, string>> = { en: returnAwareDictionary(en, "en"), fr: returnAwareDictionary(fr, "fr") };
 const localeOf = (path: string): Locale =>
   path === "/en" || path.startsWith("/en/") ? "en" : path === "/fr" || path.startsWith("/fr/") ? "fr" : "nl";
-const translate = (locale: Locale, text: string) => (locale === "nl" ? text : DICTS[locale][text] ?? text);
+const translate = (locale: Locale, text: string) => (locale === "nl" ? text : translateReturnFragments(DICTS[locale][text] ?? text, locale));
 const localizeSeo = (locale: Locale, seo: SeoEntry): SeoEntry => ({
   ...seo,
   title: translate(locale, seo.title),
@@ -291,7 +291,7 @@ function placementGuideBonusMarkup(handle: string): string {
     : "";
 }
 
-function productFallback(handle: string, product: ShopifyProduct | null, locale: Locale): string {
+function productFallback(handle: string, product: ShopifyProduct | null, locale: Locale, faqs: SourceQuestion[]): string {
   const t = (x: string) => escapeHtml(translate(locale, x));
   const content = getProductContent(handle);
   const title = content?.hero.h1 ?? product?.node.title ?? "";
@@ -326,7 +326,7 @@ function productFallback(handle: string, product: ShopifyProduct | null, locale:
   parts.push(`<h2>${t("Verzending en retour")}</h2><ul>${SHIPPING_RETURNS.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`);
   parts.push(renderToStaticMarkup(createElement(BehindSenseGlow)));
   if (handle === STEP_PRODUCT_HANDLE) parts.push(`<p>${t(SAFETY_ADVICE)} <a href="${escapeAttr(SAFETY_SOURCE)}">bron: VeiligheidNL</a></p>`);
-  parts.push(`<h2>${t("Veelgestelde vragen")}</h2>${productQuestions(product?.node.descriptionHtml, new Date(), locale).map((f) => `<details><summary>${t(f.question)}</summary><p>${t(f.answer)}${f.returnsLink ? ` <a href="${SITE_URL}${locale === "nl" ? "" : `/${locale}`}/retourneren">${t("Retourbeleid bekijken")}</a>` : ""}</p></details>`).join("")}`);
+  parts.push(`<h2>${t("Veelgestelde vragen")}</h2>${faqs.map((f) => `<details><summary>${escapeHtml(f.question)}</summary><p data-faq-answer>${escapeHtml(f.answer)}</p>${f.returnsLink ? `<a href="${SITE_URL}${locale === "nl" ? "" : `/${locale}`}/retourneren">${t("Retourbeleid bekijken")}</a>` : ""}</details>`).join("")}`);
   const contents = boxContents(product?.node.descriptionHtml);
   if (contents.length) parts.push(`<details><summary>${t("In de doos")}</summary><ul>${contents.map((s) => `<li>${t(s)}</li>`).join("")}</ul></details>`);
   parts.push(`<p>Vragen? Mail <a href="mailto:support@senseglow.shop">support@senseglow.shop</a> – we antwoorden binnen 1 werkdag.</p>`);
@@ -707,12 +707,14 @@ async function main() {
         );
       }
 
+      const faqs = productQuestions(fetchedProduct?.node.descriptionHtml, new Date(), locale, (s) => translate(locale as Locale, s));
+      if (fetchedProduct) schemas.push(productFaqSchema(faqs));
       const html = render({ path, seo, schemas, ogType: "product", ogImage: productImage ?? ogImage })
         .replace(
           /<\/head>/i,
           `    <style>.js-on #prerendered-product{display:none}</style><script>document.documentElement.classList.add("js-on")</script>\n  </head>`,
         )
-        .replace(/(<div id="root">)/i, `$1${productFallback(handle, fetchedProduct, locale as Locale)}`);
+        .replace(/(<div id="root">)/i, `$1${productFallback(handle, fetchedProduct, locale as Locale, faqs)}`);
       writeRoute(path, html);
       written++;
     })),

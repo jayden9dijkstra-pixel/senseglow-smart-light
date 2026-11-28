@@ -3,6 +3,7 @@
  * Alles komt letterlijk uit de Shopify-productbeschrijving of uit /verzending en /retourneren.
  * Staat een antwoord daar niet, dan staat de vraag hier ook niet.
  */
+import { RETURN_POLICY_TEXT } from "./purchaseTrust";
 import {
   PRODUCT_HANDLE,
   WAVE_PRODUCT_HANDLE,
@@ -17,7 +18,7 @@ export interface Faq { question: string; answer: string }
 
 /** Uit /verzending en /retourneren. */
 const DELIVERY: Faq = { question: "Hoe lang duurt de levering?", answer: "Levering in 7-14 werkdagen. Verzending naar Nederland en België is gratis." };
-const RETURNS: Faq = { question: "Kan ik retourneren?", answer: "Ja, 30 dagen retour, bovenop je wettelijke 14 dagen. Mail naar support@senseglow.shop met je bestelnummer." };
+const RETURNS: Faq = { question: "Kan ik retourneren?", answer: RETURN_POLICY_TEXT };
 
 export const BLUEPRINT: Record<string, { benefits: Benefit[]; faqs: Faq[] }> = {
   [PRODUCT_HANDLE]: {

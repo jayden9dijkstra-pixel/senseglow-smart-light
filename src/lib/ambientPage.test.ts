@@ -13,7 +13,7 @@ describe("Ambient-productpagina", () => {
     expect(AMBIENT_COMPARE.columns.slice(1)).toEqual(["Lamp met batterijen", "Lamp met snoer of elektricien"]);
   });
   it("gebruikt alleen Shopify-feiten voor sensor en lengtes", () => {
-    expect(AMBIENT_TILES).toEqual(["USB-C", "120° sensor", "3 standen", "30 dagen retour"]);
+    expect(AMBIENT_TILES).toEqual(["USB-C", "120° sensor", "3 standen", "30 dagen retour (retourkosten voor jou)"]);
     expect(Object.fromEntries(AMBIENT_SPECS).Sensor).toBe("Tot 5 meter, 120°");
   });
   it("bundelkaartjes volgen de bestaande staffel: 1 stuk 0%, 2 stuks 10%, 4 stuks 15%", () => {

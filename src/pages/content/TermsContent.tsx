@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ArrowLeft } from "lucide-react";
+import { RETURN_POLICY_TEXT } from "@/lib/purchaseTrust";
 
 
 const Article = ({ n, title, children }: { n: number; title: string; children: React.ReactNode }) => (
@@ -69,7 +70,8 @@ export const TermsContent = () => {
           </Article>
 
           <Article n={8} title="Kosten van retournering">
-            <p>De rechtstreekse kosten van het terugsturen komen voor rekening van de consument, behalve als het product defect of verkeerd geleverd is. Retouradres: SenseGlow (Jayden Ecom), Tolheksleane 4A, 8821 MD Kimswerd. Dit adres is uitsluitend een post- en retouradres en geen bezoekadres.</p>
+            <p>{RETURN_POLICY_TEXT}</p>
+            <p>Retouradres: SenseGlow (Jayden Ecom), Tolheksleane 4A, 8821 MD Kimswerd. Dit adres is uitsluitend een post- en retouradres en geen bezoekadres.</p>
           </Article>
 
           <Article n={9} title="Terugbetaling">

@@ -1,3 +1,4 @@
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 /**
  * SenseGlow Step™, Trapverlichting met sensor
  */
@@ -69,7 +70,7 @@ export const STEP_FAQS = [
 
 export const STEP_FINAL_CTA = {
   headline: "Veilig, automatisch, zonder gedoe.",
-  subtext: "Gratis verzending • 30 dagen retourrecht",
+  subtext: `Gratis verzending • ${SHORT_RETURN_TEXT}`,
   cta: "Bekijk SenseGlow Step™",
 };
 

@@ -1,5 +1,11 @@
 # SenseGlow herstel — status
 
+## Vervolg A-pakket: retour en FAQ
+- [x] Eén expliciete retourkostenbron, vertalingen en korte beloften gelijkmaken.
+- [x] Brongebonden boor-, sensor- en batterijvragen herstellen zonder doublures.
+- [x] Zichtbare FAQ, prerender en FAQPage-schema uit dezelfde antwoorden opbouwen.
+- [x] 142 tests geslaagd, automatische build OK, 62 tijdelijke prerender-routes; 12 product/taal-combinaties in browser en HTML op identieke FAQ-antwoorden gecontroleerd; niet gepubliceerd.
+
 ## A-pakket conversie (28 november 2026)
 - [x] Valstatistiek verwijderen en Shopify-brontekst veilig weergeven.
 - [x] Brongebonden FAQ en In de doos voor alle actieve producten.

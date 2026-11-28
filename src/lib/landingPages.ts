@@ -8,6 +8,7 @@ import { isOfferProduct, quoteQty } from "./quantityOffer";
 import { purchaseFaqs, type ProductFaq } from "./productFaqs";
 import { DELIVERY_TEXT, deliveryBetweenText } from "./delivery";
 import { sceneAlt, type Scene } from "./scenes";
+import { SHORT_RETURN_TEXT } from "./purchaseTrust";
 import {
   PRODUCT_HANDLE,
   STEP_PRODUCT_HANDLE,
@@ -59,7 +60,7 @@ export function directOfferImage(
 
 /** Eén korte vertrouwensregel met dezelfde 7–14 werkdagen-berekening als elders. */
 export function trapDirectTrust(today: Date = new Date()): string {
-  return `${deliveryBetweenText(today)} · 30 dagen retour`;
+  return `${deliveryBetweenText(today)} · ${SHORT_RETURN_TEXT}`;
 }
 
 /** Link naar de productpagina die dezelfde scènefoto vooraan houdt. */
@@ -289,7 +290,7 @@ export const LANDING_PAGES: LandingPage[] = [
     path: "/gangverlichting",
     title: "Gangverlichting met sensor, zonder boren | SenseGlow",
     description:
-      "Gangverlichting met bewegingssensor: Ambient Motion Bar van 30 cm. Kies 1 lamp of 2 lampen met 10% korting. Magnetisch bevestigen, opladen via USB-C. Gratis verzending NL/BE, 30 dagen retour.",
+      `Gangverlichting met bewegingssensor: Ambient Motion Bar van 30 cm. Kies 1 lamp of 2 lampen met 10% korting. Magnetisch bevestigen, opladen via USB-C. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
     h1: "Gangverlichting met sensor, zonder boren",
     intro: "Zacht licht in de gang, precies wanneer je erlangs loopt. Geen schakelaar zoeken in het donker.",
     offers: [{ id: "ambient-gang", handle: PRODUCT_HANDLE, label: "SenseGlow™ Ambient Motion Bar 30 cm", qty: 1, sizeCm: 30, scene: "gang" }],
@@ -363,7 +364,7 @@ export const LANDING_PAGES: LandingPage[] = [
     path: "/kastverlichting",
     title: "Kastverlichting met sensor, zonder boren | SenseGlow",
     description:
-      "LED-kastverlichting met bewegingssensor. Magnetisch of met plakstrip, oplaadbaar via USB-C. Gratis verzending NL & BE, 30 dagen retour.",
+      `LED-kastverlichting met bewegingssensor. Magnetisch of met plakstrip, oplaadbaar via USB-C. Gratis verzending NL & BE, ${SHORT_RETURN_TEXT}.`,
     h1: "Kastverlichting met sensor, zonder boren",
     intro: "Licht dat vanzelf aangaat als je bij je kast komt, en uit als je weggaat. Plakken of met de magneet vastzetten, opladen via USB-C.",
     offers: [{ id: "ambient-kast", handle: PRODUCT_HANDLE, label: "SenseGlow™ Ambient Motion Bar", qty: 2, sizeCm: 30, scene: "kast" }],
@@ -392,7 +393,7 @@ export const LANDING_PAGES: LandingPage[] = [
     path: "/keukenverlichting",
     title: "Keukenverlichting met sensor, zonder boren | SenseGlow",
     description:
-      "LED-verlichting onder je keukenkastje met bewegingssensor. Magnetisch of met plakstrip, oplaadbaar via USB-C. Gratis verzending NL & BE, 30 dagen retour.",
+      `LED-verlichting onder je keukenkastje met bewegingssensor. Magnetisch of met plakstrip, oplaadbaar via USB-C. Gratis verzending NL & BE, ${SHORT_RETURN_TEXT}.`,
     h1: "Keukenverlichting met sensor, zonder boren",
     intro: "Licht op je werkblad dat vanzelf aangaat als je de keuken in loopt. Plakken of met de magneet vastzetten, opladen via USB-C.",
     offers: [{ id: "ambient-keuken", handle: PRODUCT_HANDLE, label: "SenseGlow™ Ambient Motion Bar", qty: 2, sizeCm: 30, scene: "keuken" }],
@@ -420,7 +421,7 @@ export const LANDING_PAGES: LandingPage[] = [
     path: "/tuinhuis-verlichting",
     title: "Tuinhuis- en schuurverlichting zonder stroom | SenseGlow",
     description:
-      "Verlichting voor tuinhuis, schuur, hok of berging zonder bedrading: buiten een Solar Lantern met bewegingssensor, binnen een USB-C oplaadbare sensorlamp. Gratis verzending NL/BE, 30 dagen retour.",
+      `Verlichting voor tuinhuis, schuur, hok of berging zonder bedrading: buiten een Solar Lantern met bewegingssensor, binnen een USB-C oplaadbare sensorlamp. Gratis verzending NL/BE, ${SHORT_RETURN_TEXT}.`,
     h1: "Licht in je tuinhuis of schuur, zonder stroom",
     intro: "Geen bedrading nodig: hang buiten een solarlamp met bewegingssensor en plaats binnen een oplaadbare sensorlamp. De Ambient Motion Bar laad je op via USB-C.",
     trackOffers: true,
