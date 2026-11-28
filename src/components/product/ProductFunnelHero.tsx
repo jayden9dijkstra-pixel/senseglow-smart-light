@@ -7,6 +7,7 @@ import { isOfferProduct, quoteQty, type OfferQty } from "@/lib/quantityOffer";
 import { useOfferDate } from "@/hooks/useOfferDate";
 import { STEP_PRODUCT_HANDLE } from "@/lib/productConfig";
 import { formatPrice } from "@/lib/price";
+import { trackSiteEvent } from "@/lib/siteAnalytics";
 import { FunnelGallery, ProductFunnelPanel, findVariant, partsOf, type Variant } from "./FunnelBuy";
 import { TrapFunnelPanel } from "@/components/landing/TrapFunnel";
 
@@ -91,6 +92,7 @@ export function ProductFunnelHero({
             highlights={blueprintFor(handle)?.benefits ?? []}
             variant={current}
             onVariantChange={(v) => {
+              if (v.id !== current.id) void trackSiteEvent("variant_change", { itemName: product.node.title, value: Number(v.price.amount) });
               setPickedImage(v.image?.url ?? null);
               onVariantChange(v);
             }}

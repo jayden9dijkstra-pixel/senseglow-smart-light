@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { trackViewItem, numericVariantId } from "@/lib/adsTracking";
 import { trackSiteEvent } from "@/lib/siteAnalytics";
+import { ProductQuestions } from "@/components/product/ProductQuestions";
+import { SAFETY_ADVICE, SAFETY_SOURCE } from "@/lib/safetyCopy";
+import { STEP_PRODUCT_HANDLE } from "@/lib/productConfig";
 
 
 import { Button } from "@/components/ui/button";
@@ -210,7 +213,7 @@ const ProductDetail = () => {
             <AmbientCompare />
             <AmbientTiles />
             <div className="mx-auto max-w-3xl space-y-10">
-              <FaqAccordion faqs={AMBIENT_FAQS} />
+              <ProductQuestions descriptionHtml={product.node.descriptionHtml} />
               <AskUs />
               <Button
                 onClick={() => addRef.current?.()}
@@ -248,7 +251,8 @@ const ProductDetail = () => {
           <div id="reviews" className="scroll-mt-24"><CustomerReviews handle={handle} /></div>
           <SpecTiles rows={specs} />
           <BehindSenseGlow />
-          <FaqAccordion faqs={faqs} />
+          {handle === STEP_PRODUCT_HANDLE && <p className="text-base text-foreground/80">{SAFETY_ADVICE} <a href={SAFETY_SOURCE} target="_blank" rel="noopener noreferrer" className="text-primary underline">bron: VeiligheidNL</a></p>}
+          <ProductQuestions descriptionHtml={product.node.descriptionHtml} />
           <div className="space-y-3">
             <AskUs />
             <p className="text-base text-foreground/80">{TRADE_NAME_LINE}</p>

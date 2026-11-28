@@ -329,11 +329,13 @@ export type Database = {
           created_at: string
           device: string | null
           event_type: string
+          gclid: string | null
           id: string
           internal: boolean
           item_name: string | null
           locale: string | null
           path: string | null
+          question_id: string | null
           referrer: string | null
           session_id: string
           value: number | null
@@ -343,11 +345,13 @@ export type Database = {
           created_at?: string
           device?: string | null
           event_type: string
+          gclid?: string | null
           id?: string
           internal?: boolean
           item_name?: string | null
           locale?: string | null
           path?: string | null
+          question_id?: string | null
           referrer?: string | null
           session_id: string
           value?: number | null
@@ -357,11 +361,13 @@ export type Database = {
           created_at?: string
           device?: string | null
           event_type?: string
+          gclid?: string | null
           id?: string
           internal?: boolean
           item_name?: string | null
           locale?: string | null
           path?: string | null
+          question_id?: string | null
           referrer?: string | null
           session_id?: string
           value?: number | null

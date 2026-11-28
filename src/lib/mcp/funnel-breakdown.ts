@@ -23,6 +23,13 @@ export interface FunnelRow {
 
 const STEPS = ["engaged", "view_item", "add_to_cart", "begin_checkout"] as const;
 
+export const MICRO_EVENTS = ["faq_open", "returns_info_click", "contact_click", "variant_change"] as const;
+export function funnelEventCounts(events: Pick<FunnelEvent, "event_type">[]): Record<string, number> {
+  const counts: Record<string, number> = Object.fromEntries([...STEPS, ...MICRO_EVENTS].map((name) => [name, 0]));
+  for (const ev of events) if (Object.prototype.hasOwnProperty.call(counts, ev.event_type)) counts[ev.event_type]++;
+  return counts;
+}
+
 function group(sessions: Map<string, { key: string; steps: Set<string> }>, limit: number): FunnelRow[] {
   const rows = new Map<string, FunnelRow>();
   for (const s of sessions.values()) {

@@ -10,6 +10,8 @@ import { Check } from "lucide-react";
 import { paymentMethods } from "@/components/layout/PaymentIcons";
 import { subscribeToNewsletter } from "@/lib/klaviyo";
 import { useI18n } from "@/i18n/I18nProvider";
+import { ContactLine } from "@/components/product/AskUs";
+import { trackSiteEvent } from "@/lib/siteAnalytics";
 
 const FooterNewsletter = () => {
   const { t } = useI18n();
@@ -65,7 +67,7 @@ const FooterNewsletter = () => {
       </Button>
       <p className="text-[11px] text-foreground/75 leading-relaxed">
         Geen spam. Uitschrijven kan altijd. Liever mailen?{" "}
-        <a href="mailto:support@senseglow.shop" className="inline-flex min-h-11 items-center text-accent-ink hover:underline">
+        <a href="mailto:support@senseglow.shop" onClick={() => void trackSiteEvent("contact_click")} className="inline-flex min-h-11 items-center text-accent-ink hover:underline">
           support@senseglow.shop
         </a>
       </p>
@@ -86,9 +88,9 @@ export const SiteFooter = () => {
             <div>
               <h3 className="text-[11px] uppercase tracking-[0.25em] font-medium mb-6 text-foreground/70">Klantenservice</h3>
               <ul className="space-y-0 text-sm">
-                <li><Link to={localizePath("/contact")} className={linkClass}>Contact</Link></li>
+                <li><Link to={localizePath("/contact")} onClick={() => void trackSiteEvent("contact_click")} className={linkClass}>Contact</Link></li>
                 <li><Link to={localizePath("/verzending")} className={linkClass}>Verzending</Link></li>
-                <li><Link to={localizePath("/retourneren")} className={linkClass}>Retourneren</Link></li>
+                <li><Link to={localizePath("/retourneren")} onClick={() => void trackSiteEvent("returns_info_click")} className={linkClass}>Retourneren</Link></li>
                 <li><Link to={localizePath("/volg-je-bestelling")} className={linkClass}>Waar is mijn pakket? →</Link></li>
               </ul>
             </div>
@@ -131,6 +133,7 @@ export const SiteFooter = () => {
           </div>
 
           <address className="not-italic space-y-1 text-sm text-foreground/80 pt-10 mt-10 border-t border-foreground/6">
+            <ContactLine />
             <p>{FOOTER_BUSINESS_LINE}</p>
           </address>
 

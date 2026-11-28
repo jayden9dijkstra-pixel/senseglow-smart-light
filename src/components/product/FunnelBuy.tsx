@@ -3,6 +3,9 @@ import { Activity, BatteryCharging, Droplets, Hand, Lightbulb, Magnet, Pointer, 
 import type { ShopifyProduct } from "@/lib/shopify";
 import type { Benefit, BenefitIcon } from "@/lib/productBlueprint";
 import { formatPrice, higherCompareAt } from "@/lib/price";
+import { SetUnitPrice } from "./SetUnitPrice";
+import { lampsInSet } from "@/lib/productBlueprint";
+import { supportsUsbCharging } from "@/lib/productQuestions";
 import { useI18n } from "@/i18n/I18nProvider";
 import { deliveryBetweenText } from "@/lib/delivery";
 import { responsiveImg } from "@/lib/shopifyImage";
@@ -280,6 +283,8 @@ export function ProductFunnelPanel({
     <div className="min-w-0 space-y-5">
       <FunnelTitle title={title} sub={sub} />
       <PriceRow price={price} was={was} label={bf ? "Black Friday" : undefined} />
+      <SetUnitPrice price={unit} lamps={lampsInSet(current)} />
+      {supportsUsbCharging(product.node.descriptionHtml) && <p className="text-sm text-muted-foreground">Oplaadbaar via USB-C – geen batterijen nodig</p>}
       <Highlights items={highlights} />
       <Pills label="Kleur" value={color} options={colors} swatch onChange={(c) => onVariantChange(findVariant(variants, c, size))} />
       <Pills label={/set/.test(size) ? "Set" : "Maat"} value={size} options={sizes} note={sizePrice} onChange={(s) => onVariantChange(findVariant(variants, color, s))} />

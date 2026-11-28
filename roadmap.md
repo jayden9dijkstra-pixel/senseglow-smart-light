@@ -1,5 +1,13 @@
 # SenseGlow herstel — status
 
+## A-pakket conversie (28 november 2026)
+- [ ] Valstatistiek verwijderen en Shopify-brontekst veilig weergeven.
+- [ ] Brongebonden FAQ en In de doos voor alle actieve producten.
+- [ ] Dynamische prijs per lamp en brongebonden USB-C-regel.
+- [ ] Contactregel op productpagina’s en in footer.
+- [ ] Micro-events opslaan en tellen in get_funnel.
+- [ ] Tests en echte productflows controleren; niet publiceren.
+
 ## Variantprijzen, levering en Flex (28 november 2026)
 - [x] Gekozen Shopify-variantprijs en maat-/setprijzen controleren; staffel blijft variantgebonden.
 - [x] Eén leverdatumrange op basis van Europe/Amsterdam bij kopen.

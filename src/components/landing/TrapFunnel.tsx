@@ -13,6 +13,7 @@ import { isBlackFriday } from "@/lib/blackFriday";
 import { DeferredLamp3D } from "@/components/product/DeferredLamp3D";
 import { SetUnitPrice } from "@/components/product/SetUnitPrice";
 import { lampsInSet } from "@/lib/productBlueprint";
+import { supportsUsbCharging } from "@/lib/productQuestions";
 import { ChoiceCards, FunnelGallery, FunnelTitle, GlowButton, Highlights, Pills, PriceRow, RiskBlock, partsOf, type Img, type Variant } from "@/components/product/FunnelBuy";
 
 const WALL_LAMP_3D = "https://cdn.shopify.com/s/files/1/0964/9497/7322/files/senseglow-wall-lamp-3d.glb";
@@ -95,12 +96,19 @@ export function TrapFunnelPanel({ product, title, sub, buttonRef, path, onVarian
       <FunnelTitle title={title} sub={sub} />
       <PriceRow price={price} was={was} label={isBlackFriday(now) ? "Black Friday" : undefined} />
       <SetUnitPrice price={price} lamps={lampsInSet(variant)} />
+      {supportsUsbCharging(product?.node.descriptionHtml) && <p className="text-sm text-muted-foreground">Oplaadbaar via USB-C – geen batterijen nodig</p>}
       <Highlights items={HIGHLIGHTS} />
-      <Pills label="Kleur" value={activeColor} options={colors} swatch onChange={setColor} />
+      <Pills label="Kleur" value={activeColor} options={colors} swatch onChange={(c) => {
+        if (c !== activeColor) void trackSiteEvent("variant_change", { path, itemName: product?.node.title });
+        setColor(c);
+      }} />
       <ChoiceCards
         legend="Kies je set"
         value={set}
-        onChange={setSet}
+        onChange={(s) => {
+          if (s !== set) void trackSiteEvent("variant_change", { path, itemName: product?.node.title, value: money(variantFor(s), "price") ?? undefined });
+          setSet(s);
+        }}
         cards={SETS.map((s) => {
           const v = variantFor(s.value);
           const p = money(v, "price");

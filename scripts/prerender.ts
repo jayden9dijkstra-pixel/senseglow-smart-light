@@ -35,6 +35,10 @@ import { USE_CASES, USE_CASE_HEADING } from "../src/lib/angles";
 import { OFFER_TEXT, MIX_NOTE, isOfferProduct } from "../src/lib/quantityOffer";
 import { getProductFaqs, SHIPPING_RETURNS } from "../src/lib/productFaqs";
 import { blueprintFor } from "../src/lib/productBlueprint";
+import { lampsInSet } from "../src/lib/productBlueprint";
+import { setUnitPrice } from "../src/lib/setUnitPrice";
+import { productQuestions, boxContents, supportsUsbCharging } from "../src/lib/productQuestions";
+import { removeFallStatistics, SAFETY_ADVICE, SAFETY_SOURCE } from "../src/lib/safetyCopy";
 import { HOME_HERO, HOME_HERO_PRODUCT, HOME_TILES, HOME_TILES_HEADING, HOME_TILES_SUBTITLE, HOME_PILLARS, HOME_PILLARS_HEADING, HOME_STORY, HOME_FAQS, homeTileImage, tileHandle } from "../src/lib/homeContent";
 import React, { createElement, type ComponentType } from "react";
 (globalThis as { React?: typeof React }).React = React;
@@ -101,7 +105,7 @@ const FETCH_TIMEOUT_MS = 10000;
 const PRODUCT_QUERY = `
   query GetProductByHandle($handle: String!) {
     productByHandle(handle: $handle) {
-      id title description handle
+      id title description descriptionHtml handle
       priceRange { minVariantPrice { amount currencyCode } }
       featuredImage { url altText }
       images(first: 20) { edges { node { url altText } } }
@@ -139,7 +143,7 @@ async function fetchProduct(handle: string): Promise<ShopifyProduct | null> {
     };
     if (json.errors?.length) throw new Error(json.errors.map((e) => e.message).join(", "));
     const node = json.data?.productByHandle;
-    return node ? { node } : null;
+    return node ? { node: { ...node, description: removeFallStatistics(node.description), descriptionHtml: removeFallStatistics(node.descriptionHtml ?? "") } } : null;
   } finally {
     clearTimeout(timer);
   }
@@ -305,6 +309,9 @@ function productFallback(handle: string, product: ShopifyProduct | null, locale:
     const was = Number(variant?.compareAtPrice?.amount ?? 0);
     const money = (value: number) => escapeHtml(new Intl.NumberFormat(locale === "en" ? "en-IE" : locale === "fr" ? "fr-FR" : "nl-NL", { style: "currency", currency: "EUR" }).format(value));
     parts.push(`<p>${was > amount ? `<s class="text-muted-foreground">${money(was)}</s> ` : ""}<span class="${was > amount ? "text-sale" : "text-foreground"}">${money(amount)}</span></p>`);
+    const perLamp = setUnitPrice(amount, lampsInSet(variant));
+    if (perLamp != null) parts.push(`<p>${money(perLamp)} per lamp</p>`);
+    if (supportsUsbCharging(product?.node.descriptionHtml)) parts.push(`<p>${t("Oplaadbaar via USB-C – geen batterijen nodig")}</p>`);
   }
   parts.push(`<p>${escapeHtml(deliveryBetweenText(new Date(), locale))}</p>`);
   parts.push(placementGuideBonusMarkup(handle));
@@ -318,7 +325,11 @@ function productFallback(handle: string, product: ShopifyProduct | null, locale:
   if (uses?.length) parts.push(`<h2>${t(USE_CASE_HEADING)}</h2><ul>${uses.map((u) => `<li>${t(u)}</li>`).join("")}</ul>`);
   parts.push(`<h2>${t("Verzending en retour")}</h2><ul>${SHIPPING_RETURNS.map((x) => `<li>${t(x)}</li>`).join("")}</ul>`);
   parts.push(renderToStaticMarkup(createElement(BehindSenseGlow)));
-  parts.push(`<h2>${t("Veelgestelde vragen")}</h2>${(blueprintFor(handle)?.faqs ?? getProductFaqs(content?.faqs)).map((f) => `<h3>${t(f.question)}</h3><p>${t(f.answer)}</p>`).join("")}`);
+  if (handle === STEP_PRODUCT_HANDLE) parts.push(`<p>${t(SAFETY_ADVICE)} <a href="${escapeAttr(SAFETY_SOURCE)}">bron: VeiligheidNL</a></p>`);
+  parts.push(`<h2>${t("Veelgestelde vragen")}</h2>${productQuestions(product?.node.descriptionHtml, new Date(), locale).map((f) => `<details><summary>${t(f.question)}</summary><p>${t(f.answer)}${f.returnsLink ? ` <a href="${SITE_URL}${locale === "nl" ? "" : `/${locale}`}/retourneren">${t("Retourbeleid bekijken")}</a>` : ""}</p></details>`).join("")}`);
+  const contents = boxContents(product?.node.descriptionHtml);
+  if (contents.length) parts.push(`<details><summary>${t("In de doos")}</summary><ul>${contents.map((s) => `<li>${t(s)}</li>`).join("")}</ul></details>`);
+  parts.push(`<p>Vragen? Mail <a href="mailto:support@senseglow.shop">support@senseglow.shop</a> – we antwoorden binnen 1 werkdag.</p>`);
   parts.push(`</article>`);
   return parts.join("");
 }
@@ -511,7 +522,7 @@ function legalFallback(path: string, locale: Locale): string | null {
   }
 }
 
-const FOOTER_MARKUP = `<footer id="prerendered-footer" style="max-width:48rem;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;font-size:12px"><address style="font-style:normal"><p>${escapeHtml(FOOTER_BUSINESS_LINE)}</p></address></footer>`;
+const FOOTER_MARKUP = `<footer id="prerendered-footer" style="max-width:48rem;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;font-size:12px"><p>Vragen? Mail <a href="mailto:support@senseglow.shop">support@senseglow.shop</a> – we antwoorden binnen 1 werkdag.</p><address style="font-style:normal"><p>${escapeHtml(FOOTER_BUSINESS_LINE)}</p></address></footer>`;
 
 function writeRoute(path: string, html: string) {
   html = html

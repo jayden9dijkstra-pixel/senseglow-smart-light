@@ -8,6 +8,11 @@ import { auth, defineMcp } from "npm:@lovable.dev/mcp-js@0.24.0";
 // src/lib/mcp/tools/list-products.ts
 import { defineTool } from "npm:@lovable.dev/mcp-js@0.24.0";
 
+// src/lib/safetyCopy.ts
+function removeFallStatistics(text) {
+  return text.replace(/(?:Eén op de drie|1 op de 3)\s*65-plussers[^.]*\.\s*(?:De meeste valpartijen[^.]*\.\s*)?(?:Dit is de simpelste[^.]*\.\s*)?/gi, "");
+}
+
 // src/lib/mcp/shopify-client.ts
 var SHOPIFY_API_VERSION = "2025-07";
 var SHOPIFY_STORE_DOMAIN = "senseglow-smart-light-5jjoq.myshopify.com";
@@ -89,7 +94,7 @@ async function listEnabledProducts() {
     title: n.title,
     handle: n.handle,
     url: productUrl(n.handle),
-    description: n.description,
+    description: removeFallStatistics(n.description),
     price: {
       min: n.priceRange.minVariantPrice.amount,
       max: n.priceRange.maxVariantPrice.amount,
@@ -107,7 +112,7 @@ async function searchProducts(query, limit) {
     title: n.title,
     handle: n.handle,
     url: productUrl(n.handle),
-    description: n.description,
+    description: removeFallStatistics(n.description),
     price: {
       min: n.priceRange.minVariantPrice.amount,
       max: n.priceRange.maxVariantPrice.amount,
@@ -124,7 +129,7 @@ async function getProductByHandle(handle) {
     title: n.title,
     handle: n.handle,
     url: productUrl(n.handle),
-    description: n.description,
+    description: removeFallStatistics(n.description),
     productType: n.productType,
     tags: n.tags,
     price: {
@@ -308,6 +313,12 @@ async function loadOrders(read, fromIso, toIso, limit = MAX_ROWS) {
 
 // src/lib/mcp/funnel-breakdown.ts
 var STEPS = ["engaged", "view_item", "add_to_cart", "begin_checkout"];
+var MICRO_EVENTS = ["faq_open", "returns_info_click", "contact_click", "variant_change"];
+function funnelEventCounts(events) {
+  const counts = Object.fromEntries([...STEPS, ...MICRO_EVENTS].map((name) => [name, 0]));
+  for (const ev of events) if (Object.prototype.hasOwnProperty.call(counts, ev.event_type)) counts[ev.event_type]++;
+  return counts;
+}
 function group(sessions, limit) {
   const rows = /* @__PURE__ */ new Map();
   for (const s of sessions.values()) {
@@ -427,12 +438,11 @@ var getFunnel = defineTool4({
       }
       const sessions = /* @__PURE__ */ new Set();
       const by = { engaged: /* @__PURE__ */ new Set(), view_item: /* @__PURE__ */ new Set(), add_to_cart: /* @__PURE__ */ new Set(), begin_checkout: /* @__PURE__ */ new Set() };
-      const counts = { engaged: 0, view_item: 0, add_to_cart: 0, begin_checkout: 0 };
+      const counts = funnelEventCounts(events);
       for (const ev of events) {
         sessions.add(ev.session_id);
         if (ev.event_type in by) {
           by[ev.event_type].add(ev.session_id);
-          counts[ev.event_type]++;
         }
       }
       const abandoned = [...by.add_to_cart].filter((s) => !by.begin_checkout.has(s)).length;

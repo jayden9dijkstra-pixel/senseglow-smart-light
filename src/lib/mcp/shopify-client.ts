@@ -1,6 +1,7 @@
 // Import-safe Shopify Storefront client for MCP tools.
 // Uses the public storefront token (read-only, safe to expose).
 // Kept isolated from src/lib/shopify.ts to avoid importing browser deps (sonner/toast) at module load.
+import { removeFallStatistics } from "../safetyCopy";
 
 const SHOPIFY_API_VERSION = "2025-07";
 const SHOPIFY_STORE_DOMAIN = "senseglow-smart-light-5jjoq.myshopify.com";
@@ -114,7 +115,7 @@ export async function listEnabledProducts(): Promise<ProductSummary[]> {
       title: n.title,
       handle: n.handle,
       url: productUrl(n.handle),
-      description: n.description,
+      description: removeFallStatistics(n.description),
       price: {
         min: n.priceRange.minVariantPrice.amount,
         max: n.priceRange.maxVariantPrice.amount,
@@ -136,7 +137,7 @@ export async function searchProducts(query: string, limit: number): Promise<Prod
       title: n.title,
       handle: n.handle,
       url: productUrl(n.handle),
-      description: n.description,
+      description: removeFallStatistics(n.description),
       price: {
         min: n.priceRange.minVariantPrice.amount,
         max: n.priceRange.maxVariantPrice.amount,
@@ -154,7 +155,7 @@ export async function getProductByHandle(handle: string): Promise<ProductDetail 
     title: n.title,
     handle: n.handle,
     url: productUrl(n.handle),
-    description: n.description,
+    description: removeFallStatistics(n.description),
     productType: n.productType,
     tags: n.tags,
     price: {

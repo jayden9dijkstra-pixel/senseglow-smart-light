@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ENABLED_PRODUCT_HANDLES } from "@/lib/productConfig";
 import { appendClickIdsToUrl, getStoredAttribution } from "@/lib/adsTracking";
 import { supabase } from "@/integrations/supabase/client";
+import { removeFallStatistics } from "./safetyCopy";
 
 const SHOPIFY_API_VERSION = '2025-07';
 const SHOPIFY_STORE_PERMANENT_DOMAIN = 'senseglow-smart-light-5jjoq.myshopify.com';
@@ -43,6 +44,7 @@ export interface ShopifyProduct {
     id: string;
     title: string;
     description: string;
+    descriptionHtml?: string;
     handle: string;
     priceRange: {
       minVariantPrice: {
@@ -92,7 +94,7 @@ const STOREFRONT_QUERY = `
     products(first: $first, query: $query) {
       edges {
         node {
-          id title description handle
+          id title description descriptionHtml handle
           priceRange { minVariantPrice { amount currencyCode } }
           featuredImage { url altText }
           images(first: 20) { edges { node { url altText width height } } }
@@ -179,7 +181,7 @@ export async function fetchProducts(limit: number = 10): Promise<ShopifyProduct[
     });
     const responseData = data as { data?: { products?: { edges?: ShopifyProduct[] } } } | undefined;
     const allProducts = responseData?.data?.products?.edges || [];
-    return allProducts.filter(p => ENABLED_PRODUCT_HANDLES.includes(p.node.handle));
+    return allProducts.filter(p => ENABLED_PRODUCT_HANDLES.includes(p.node.handle)).map((p) => ({ node: { ...p.node, description: removeFallStatistics(p.node.description), descriptionHtml: removeFallStatistics(p.node.descriptionHtml ?? "") } }));
   } catch (error) {
     // Laat de fout doorgaan zodat de UI onderscheid kan maken tussen
     // "catalogus is echt leeg" en "ophalen is mislukt".
@@ -193,7 +195,7 @@ export async function fetchProductByHandle(handle: string): Promise<ShopifyProdu
     const query = `
       query GetProductByHandle($handle: String!) {
         productByHandle(handle: $handle) {
-          id title description handle
+          id title description descriptionHtml handle
           priceRange { minVariantPrice { amount currencyCode } }
           featuredImage { url altText }
           images(first: 20) { edges { node { url altText width height } } }
@@ -215,7 +217,7 @@ export async function fetchProductByHandle(handle: string): Promise<ShopifyProdu
     const responseData = data as { data?: { productByHandle?: ShopifyProduct["node"] } } | undefined;
     const productNode = responseData?.data?.productByHandle;
     if (!productNode) return null;
-    return { node: productNode };
+    return { node: { ...productNode, description: removeFallStatistics(productNode.description), descriptionHtml: removeFallStatistics(productNode.descriptionHtml ?? "") } };
   } catch (error) {
     console.error("fetchProductByHandle failed:", handle, error);
     return null;

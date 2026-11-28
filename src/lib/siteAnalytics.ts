@@ -4,6 +4,8 @@
  * zodat de cijferpagina laat zien wat er echt gebeurt. Faalt altijd stil.
  */
 import { supabase } from "@/integrations/supabase/client";
+import { getStoredClickId } from "./adsTracking";
+import { adConsentStatus } from "./consent";
 
 const SESSION_KEY = "sg_session_id";
 
@@ -13,7 +15,11 @@ export type SiteEventType =
   | "add_to_cart"
   | "begin_checkout"
   | "checkout_reached"
-  | "engaged";
+  | "engaged"
+  | "faq_open"
+  | "returns_info_click"
+  | "contact_click"
+  | "variant_change";
 
 function sessionId(): string {
   try {
@@ -68,7 +74,7 @@ export function isInternalVisitor(): boolean {
 
 export async function trackSiteEvent(
   eventType: SiteEventType,
-  extra: { path?: string; itemName?: string; value?: number } = {}
+  extra: { path?: string; itemName?: string; value?: number; questionId?: string } = {}
 ): Promise<void> {
   if (typeof window === "undefined") return;
   try {
@@ -83,6 +89,8 @@ export async function trackSiteEvent(
       locale: document.documentElement.lang || "nl",
       item_name: extra.itemName ?? null,
       value: extra.value ?? null,
+      question_id: extra.questionId ?? null,
+      gclid: adConsentStatus() === "granted" ? getStoredClickId("gclid") : null,
       internal: isInternalVisitor(),
     });
   } catch {

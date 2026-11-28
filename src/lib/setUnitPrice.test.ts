@@ -13,5 +13,9 @@ describe("gekozen Shopify-setprijs per lamp", () => {
   it("toont geen bedrag zonder geldige setprijs of aantal", () => {
     expect(setUnitPrice(null, 4)).toBeNull();
     expect(setUnitPrice(39.95, 0)).toBeNull();
+    expect(setUnitPrice(39.95, 1)).toBeNull();
+    expect(setUnitPrice(39.95, NaN)).toBeNull();
+    expect(setUnitPrice(39.95, 2.5)).toBeNull();
+    expect(setUnitPrice(-1, 4)).toBeNull();
   });
 });

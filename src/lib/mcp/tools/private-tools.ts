@@ -1,7 +1,7 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 import { z } from "zod";
 import { fail, loadOrders, MAX_ROWS, ok, parseRange, rangeSchema, requireAdmin } from "../private-data";
-import { funnelBreakdown } from "../funnel-breakdown";
+import { funnelBreakdown, funnelEventCounts } from "../funnel-breakdown";
 
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 
@@ -75,10 +75,10 @@ export const getFunnel = defineTool({
       }
       const sessions = new Set<string>();
       const by: Record<string, Set<string>> = { engaged: new Set(), view_item: new Set(), add_to_cart: new Set(), begin_checkout: new Set() };
-      const counts: Record<string, number> = { engaged: 0, view_item: 0, add_to_cart: 0, begin_checkout: 0 };
+      const counts = funnelEventCounts(events);
       for (const ev of events) {
         sessions.add(ev.session_id);
-        if (ev.event_type in by) { by[ev.event_type].add(ev.session_id); counts[ev.event_type]++; }
+        if (ev.event_type in by) { by[ev.event_type].add(ev.session_id); }
       }
       const abandoned = [...by.add_to_cart].filter((s) => !by.begin_checkout.has(s)).length;
       const purchases = (await loadOrders(read, r.fromIso, r.toIso)).filter((o) => !o.is_test).length;

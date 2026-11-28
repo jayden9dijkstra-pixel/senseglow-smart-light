@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { funnelBreakdown } from "./funnel-breakdown";
+import { funnelBreakdown, funnelEventCounts } from "./funnel-breakdown";
 
 describe("funnelBreakdown", () => {
   const events = [
@@ -21,5 +21,13 @@ describe("funnelBreakdown", () => {
   });
   it("kapt af op de limiet", () => {
     expect(funnelBreakdown(events, 1).by_landing_page).toHaveLength(1);
+  });
+  it("telt alle vier micro-events als gebeurtenissen, naast bestaande funnelstappen", () => {
+    const r = funnelEventCounts([...events, ...["faq_open", "faq_open", "returns_info_click", "contact_click", "variant_change"].map((event_type) => ({ event_type }))]);
+    expect(r).toEqual({ engaged: 1, view_item: 2, add_to_cart: 1, begin_checkout: 0, faq_open: 2, returns_info_click: 1, contact_click: 1, variant_change: 1 });
+  });
+  it("geeft ook zonder gebeurtenissen vier nulwaarden en negeert onbekende namen", () => {
+    const r = funnelEventCounts([{ event_type: "unknown" }, { event_type: "toString" }]);
+    expect([r.faq_open, r.returns_info_click, r.contact_click, r.variant_change]).toEqual([0, 0, 0, 0]);
   });
 });

@@ -4,6 +4,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useI18n } from "@/i18n/I18nProvider";
 import { ArrowLeft, RotateCcw, Euro, FileText } from "lucide-react";
 import { RETURN_DAYS } from "@/lib/purchaseTrust";
+import { RETURN_COST_TEXT } from "@/lib/productQuestions";
 
 export const ReturnsContent = () => {
   const navigate = useNavigate();
@@ -29,7 +30,7 @@ export const ReturnsContent = () => {
           <div className="grid md:grid-cols-3 gap-4">
             {[
               { icon: RotateCcw, title: `${RETURN_DAYS} dagen retour`, sub: "Bovenop je wettelijke 14 dagen." },
-              { icon: Euro, title: "Retour binnen Nederland", sub: "Je stuurt terug naar ons adres in Kimswerd en betaalt alleen de Nederlandse verzendkosten. Defect of verkeerd geleverd? Dan betalen wij." },
+              { icon: Euro, title: "Retour binnen Nederland", sub: RETURN_COST_TEXT },
               { icon: FileText, title: "Modelformulier beschikbaar", sub: "Verplicht volgens NL-recht." },
             ].map(({ icon: Icon, title, sub }) => (
               <Card key={title} className="border-foreground/10 bg-background">
