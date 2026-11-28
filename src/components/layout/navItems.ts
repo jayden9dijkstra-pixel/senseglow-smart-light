@@ -4,7 +4,6 @@ import {
   WAVE_PRODUCT_HANDLE,
   STEP_PRODUCT_HANDLE,
   LANTERN_PRODUCT_HANDLE,
-  FLEX_PRODUCT_HANDLE,
 } from "@/lib/productConfig";
 
 export type NavChild = { label: string; hint?: string; href: string };
@@ -18,7 +17,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "SenseGlow Wall Lamp", hint: "Trap en gang", href: `/product/${STEP_PRODUCT_HANDLE}` },
       { label: "Ambient Motion Bar", hint: "Hal en kast", href: `/product/${PRODUCT_HANDLE}` },
       { label: "SenseGlow Wave", hint: "Keuken en kast", href: `/product/${WAVE_PRODUCT_HANDLE}` },
-      { label: "SenseGlow Flex", hint: "Bureau", href: `/product/${FLEX_PRODUCT_HANDLE}` },
     ],
   },
   {

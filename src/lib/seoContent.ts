@@ -31,7 +31,7 @@ export const ROUTE_SEO: Record<string, SeoEntry> = {
   "/producten": {
     title: "Alle SenseGlow lampen, sensor verlichting voor elk hoekje | SenseGlow",
     description:
-      "Bekijk alle SenseGlow lampen: lichtbalken, wandlampjes, bureaulamp en solar buitenlamp met bewegingssensor. Vanaf €24,95. Gratis verzending NL/BE, 30 dagen retour.",
+      "Bekijk alle SenseGlow lampen: lichtbalken, wandlampjes en solar buitenlamp met bewegingssensor. Vanaf €24,95. Gratis verzending NL/BE, 30 dagen retour.",
   },
   "/quiz": {
     title: "Welke SenseGlow past bij jou? Doe de lampenkeuzehulp | SenseGlow",

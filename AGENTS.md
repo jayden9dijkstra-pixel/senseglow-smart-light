@@ -18,3 +18,4 @@
 
 - Route pages use dynamic imports; 3D loads only on visibility or interaction, and fonts are local WOFF2; why: mobile landings must not download unrelated pages, charts or 3D libraries.
 - Set unit-price display divides the selected live Shopify set price by its parsed lamp count; why: presentation follows variant and Shopify price updates without changing checkout calculations.
+- Purchase delivery dates use src/lib/delivery.ts with the Europe/Amsterdam calendar and Monday–Friday arithmetic; why: every buy surface and prerender must show the same delivery window.

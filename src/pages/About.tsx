@@ -48,7 +48,7 @@ const About = () => {
               Slimme verlichting,<br />zonder de gewone hindernissen
             </h1>
             <p className="text-lg text-foreground/75 leading-relaxed max-w-2xl">
-              SenseGlow brengt sensorverlichting naar Nederlandse huizen die werkt zonder elektricien, zonder app en zonder bekabeling. Vijf producten, vijf concrete problemen opgelost.
+              SenseGlow brengt sensorverlichting naar Nederlandse huizen die werkt zonder elektricien, zonder app en zonder bekabeling. Vier producten, vier concrete problemen opgelost.
             </p>
           </section>
 

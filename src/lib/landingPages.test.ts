@@ -9,14 +9,13 @@ describe("nieuwe landingspagina's", () => {
     expect(o).toHaveLength(1);
     expect(o[0]).toMatchObject({ handle: PRODUCT_HANDLE, sizeCm: 30, qty: 2 });
   });
-  it("/oplaadbare-wandlamp: Flex, 1 lamp", () => {
-    const o = getLandingPage("/oplaadbare-wandlamp")!.offers;
-    expect(o).toHaveLength(1);
-    expect(o[0]).toMatchObject({ handle: FLEX_PRODUCT_HANDLE, qty: 1 });
-  });
-  it("/oplaadbare-wandlamp noemt nergens 'sensor'", () => {
-    const json = JSON.stringify(getLandingPage("/oplaadbare-wandlamp"));
-    expect(json.toLowerCase()).not.toContain("sensor");
+  it("Flex-landingspagina’s verdwijnen uit het actieve aanbod", () => {
+    expect(getLandingPage("/oplaadbare-wandlamp")).toBeNull();
+    expect(getLandingPage("/lamp-studentenkamer")).toBeNull();
+    expect(LANDING_PATHS).not.toContain("/oplaadbare-wandlamp");
+    for (const path of LANDING_PATHS) {
+      expect(getLandingPage(path)?.offers.some((offer) => offer.handle === FLEX_PRODUCT_HANDLE)).toBe(false);
+    }
   });
 
   it("/trapverlichting: tredenvraag kiest alleen bestaande sets en volgt de FAQ-regel", () => {
@@ -47,8 +46,8 @@ describe("nieuwe landingspagina's", () => {
     expect(directOfferImage(null, [first])).toBe(first);
   });
   it("de compacte vertrouwensregel gebruikt dezelfde concrete bezorgdatums", () => {
-    expect(trapDirectTrust(new Date(2026, 10, 4))).toBe("Bezorgd 13–24 nov · 30 dagen retour");
-    expect(trapDirectTrust(new Date(2026, 10, 13))).toBe("Bezorgd 24 nov–3 dec · 30 dagen retour");
+    expect(trapDirectTrust(new Date(2026, 10, 4))).toBe("Verwachte levering: vr 13 nov – di 24 nov · 30 dagen retour");
+    expect(trapDirectTrust(new Date(2026, 10, 13))).toBe("Verwachte levering: di 24 nov – do 3 dec · 30 dagen retour");
   });
   it("/keukenverlichting bestaat met Ambient Motion Bar", () => {
     expect(getLandingPage("/keukenverlichting")!.offers[0].handle).toBe(PRODUCT_HANDLE);

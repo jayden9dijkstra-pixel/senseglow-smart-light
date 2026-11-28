@@ -34,7 +34,7 @@ export const StorytellingSection = () => {
                   Niet pas nadat je een installateur hebt gebeld. Niet pas na een aannemer of een wand opengebroken voor bekabeling. SenseGlow is gestart vanuit één observatie: de slimste verlichting die online verkocht wordt, komt te zelden in Nederlandse huizen terecht. Te ingewikkeld, slecht vertaald, of gewoon niet gemaakt voor de markt hier.
                 </p>
                 <p>
-                  Onze rol is niet uitvinden. Onze rol is selecteren. We kiezen lampen die in een Nederlands huis werken: zonder elektricien, zonder app-instellingen, zonder gedoe. Vijf producten, elk voor een ander probleem of moment. Geen catalogus van tweehonderd verschillende modellen waar je in verdwaalt.
+                  Onze rol is niet uitvinden. Onze rol is selecteren. We kiezen lampen die in een Nederlands huis werken: zonder elektricien, zonder app-instellingen, zonder gedoe. Vier producten, elk voor een ander probleem of moment. Geen catalogus van tweehonderd verschillende modellen waar je in verdwaalt.
                 </p>
                 <p className="text-foreground font-medium">
                   Vanuit Friesland brengen we ze naar jou, met Nederlandse klantenservice en 30 dagen bedenktijd. Veiligheid en sfeer in één lamp. Dat is alles wat we doen.

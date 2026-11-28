@@ -12,7 +12,7 @@ export const VoetCTA = () => {
             Klaar om te beginnen?
           </h2>
           <p className="text-base text-foreground/75 max-w-md mx-auto">
-            Vijf producten. Eén plek. Gratis verzending, 30 dagen retour.
+            Vier producten. Eén plek. Gratis verzending, 30 dagen retour.
           </p>
           <div className="flex flex-col items-center gap-4">
             <Button

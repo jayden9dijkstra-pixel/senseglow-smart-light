@@ -14,7 +14,7 @@ export const HOME_HERO = {
 export const HOME_HERO_PRODUCT = "senseglow_ambient_motion_bar";
 
 export const HOME_TILES_HEADING = "Voor elke kamer een ander licht";
-export const HOME_TILES_SUBTITLE = "Vijf producten. Vijf concrete problemen opgelost.";
+export const HOME_TILES_SUBTITLE = "Vier producten. Vier concrete problemen opgelost.";
 export const HOME_TILES = [
   {
     productName: "Ambient Motion Bar",
@@ -43,13 +43,6 @@ export const HOME_TILES = [
     body: "Solar buitenlamp met sensor, IP65, twee schroeven en klaar.",
     href: "/product/senseglow_solar_lantern",
     imageAlt: "SenseGlow Solar Lantern zwart brandt bij schemering",
-  },
-  {
-    productName: "SenseGlow Flex",
-    title: "Rustig, gericht licht op je bureau",
-    body: "Touch-dimbare lamp voor late studie-sessies, magnetisch, verhuist mee.",
-    href: "/product/senseglow_flex",
-    imageAlt: "SenseGlow Flex wit boven houten bureau",
   },
 ];
 
@@ -90,7 +83,7 @@ export const HOME_STORY = {
   heading: "Een huis hoort veilig en warm te voelen",
   paragraphs: [
     "Niet pas nadat je een installateur hebt gebeld. Niet pas na een aannemer of een wand opengebroken voor bekabeling. SenseGlow is gestart vanuit één observatie: de slimste verlichting die online verkocht wordt, komt te zelden in Nederlandse huizen terecht. Te ingewikkeld, slecht vertaald, of gewoon niet gemaakt voor de markt hier.",
-    "Onze rol is niet uitvinden. Onze rol is selecteren. We kiezen lampen die in een Nederlands huis werken: zonder elektricien, zonder app-instellingen, zonder gedoe. Vijf producten, elk voor een ander probleem of moment. Geen catalogus van tweehonderd verschillende modellen waar je in verdwaalt.",
+    "Onze rol is niet uitvinden. Onze rol is selecteren. We kiezen lampen die in een Nederlands huis werken: zonder elektricien, zonder app-instellingen, zonder gedoe. Vier producten, elk voor een ander probleem of moment. Geen catalogus van tweehonderd verschillende modellen waar je in verdwaalt.",
     "Vanuit Friesland brengen we ze naar jou, met Nederlandse klantenservice en 30 dagen bedenktijd. Veiligheid en sfeer in één lamp. Dat is alles wat we doen.",
   ],
 };
@@ -99,7 +92,7 @@ export const HOME_FAQS = [
   {
     question: "Hoe zit het met installatie?",
     answer:
-      "Niet één van onze producten heeft een elektricien nodig. Vier producten zijn magnetisch of zelfklevend, alleen de Solar Lantern krijgt twee schroeven mee. Elk product is in een paar minuten geplaatst.",
+      "Niet één van onze producten heeft een elektricien nodig. Drie producten zijn magnetisch of zelfklevend, alleen de Solar Lantern krijgt twee schroeven mee. Elk product is in een paar minuten geplaatst.",
   },
   {
     question: "Hoe vaak moet ik opladen?",

@@ -26,7 +26,6 @@ type Step = {
 
 type ResultKey =
   | "solar"
-  | "flex"
   | "walllamp4"
   | "walllamp8"
   | "wave30"
@@ -42,7 +41,6 @@ const steps: Record<StepId, Step> = {
     options: [
       { label: "Binnen, in huis", next: "Q2" },
       { label: "Buiten (voordeur/tuin)", result: "solar" },
-      { label: "Op mijn bureau", result: "flex" },
     ],
   },
   Q2: {
@@ -88,11 +86,6 @@ const results: Record<ResultKey, { title: string; copy: string; url: string }> =
     title: "SenseGlow Solar Lantern™",
     copy: "Voor jou: de SenseGlow Solar Lantern™. Buitenverlichting zonder kabels, zonder elektriciteitsrekening. Twee schroeven en klaar.",
     url: "/product/senseglow_solar_lantern",
-  },
-  flex: {
-    title: "SenseGlow Flex™",
-    copy: "Voor jou: de SenseGlow Flex™. Touch-dimbare bureaulamp die zich aanpast aan je studie-ritme. Magnetisch, verhuist mee naar elke volgende kamer.",
-    url: "/product/senseglow_flex",
   },
   walllamp4: {
     title: "SenseGlow Wall Lamp™, 4-delige set",

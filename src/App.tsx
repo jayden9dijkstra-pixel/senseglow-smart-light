@@ -96,6 +96,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/quiz" element={<Quiz />} />
+            <Route path="/product/senseglow_flex" element={<LegacyRedirect />} />
+            <Route path="/oplaadbare-wandlamp" element={<LegacyRedirect />} />
+            <Route path="/lamp-studentenkamer" element={<LegacyRedirect />} />
             <Route path="/product/:handle" element={<ProductDetail />} />
             <Route path="/voorbeeld/:slug" element={<ProductPreview />} />
             <Route path="/producten" element={<Catalog />} />
@@ -125,6 +128,8 @@ const App = () => (
             {(["en", "fr"] as const).flatMap((locale) => [
               <Route key={`${locale}-home`} path={`/${locale}`} element={<Index />} />,
               <Route key={`${locale}-quiz`} path={`/${locale}/quiz`} element={<Quiz />} />,
+              <Route key={`${locale}-retired-flex`} path={`/${locale}/product/senseglow_flex`} element={<LegacyRedirect />} />,
+              <Route key={`${locale}-retired-wall`} path={`/${locale}/oplaadbare-wandlamp`} element={<LegacyRedirect />} />,
               <Route key={`${locale}-product`} path={`/${locale}/product/:handle`} element={<ProductDetail />} />,
               <Route key={`${locale}-producten`} path={`/${locale}/producten`} element={<Catalog />} />,
               <Route key={`${locale}-catalogus`} path={`/${locale}/catalogus`} element={<Catalog />} />,

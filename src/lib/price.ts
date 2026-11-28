@@ -5,6 +5,11 @@
 
 type Amount = number | string;
 
+/** Alleen Shopify compare-at bedragen die echt hoger zijn dan de gekozen prijs. */
+export function higherCompareAt(price: number | null, compareAt: number | null): number | null {
+  return price != null && compareAt != null && Number.isFinite(compareAt) && compareAt > price ? compareAt : null;
+}
+
 function activeLocale(): "nl" | "en" | "fr" {
   if (typeof document === "undefined") return "nl";
   const lang = document.documentElement.lang;

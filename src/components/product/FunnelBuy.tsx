@@ -2,8 +2,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Activity, BatteryCharging, Droplets, Hand, Lightbulb, Magnet, Pointer, RotateCcw, ShieldCheck, Sun, Truck } from "lucide-react";
 import type { ShopifyProduct } from "@/lib/shopify";
 import type { Benefit, BenefitIcon } from "@/lib/productBlueprint";
-import { formatPrice } from "@/lib/price";
-import { deliveryWindow, formatDeliveryDate } from "@/lib/delivery";
+import { formatPrice, higherCompareAt } from "@/lib/price";
+import { useI18n } from "@/i18n/I18nProvider";
+import { deliveryBetweenText } from "@/lib/delivery";
 import { responsiveImg } from "@/lib/shopifyImage";
 import { isBlackFriday } from "@/lib/blackFriday";
 import { useOfferDate } from "@/hooks/useOfferDate";
@@ -97,11 +98,13 @@ export function FunnelGallery({ images, title, chips = [], mobileAspect = "aspec
 
 /* ---------- bouwstenen ---------- */
 export function PriceRow({ price, was, label }: { price: number | null; was: number | null; label?: string }) {
-  const off = price != null && was != null && was > price ? Math.round((1 - price / was) * 100) : 0;
+  const compareAt = higherCompareAt(price, was);
+  const discounted = compareAt != null;
+  const off = price != null && compareAt != null ? Math.round((1 - price / compareAt) * 100) : 0;
   return (
     <div className="flex flex-wrap items-center gap-3" aria-live="polite">
-      {off > 0 && <s className="text-xl text-muted-foreground">{formatPrice(was!)}</s>}
-      <span className={`text-4xl font-extrabold tracking-tight ${off > 0 ? "text-sale" : "text-foreground"}`}>{price != null ? formatPrice(price) : "…"}</span>
+      {compareAt != null && <s className="text-xl text-muted-foreground">{formatPrice(compareAt)}</s>}
+      <span className={`text-4xl font-extrabold tracking-tight ${discounted ? "text-sale" : "text-foreground"}`}>{price != null ? formatPrice(price) : "…"}</span>
       {off > 0 && <span className="rounded-full bg-sale px-3 py-1 text-sm font-bold text-white">{label ? `${label} ` : ""}−{off}%</span>}
     </div>
   );
@@ -154,7 +157,9 @@ export function ChoiceCards({ legend, cards, value, onChange }: { legend: string
       <div className="space-y-4 pt-2" role="radiogroup" aria-label={legend}>
         {cards.map((c) => {
           const selected = c.key === value;
-          const off = c.price != null && c.was != null && c.was > c.price ? Math.round((1 - c.price / c.was) * 100) : 0;
+          const compareAt = higherCompareAt(c.price, c.was);
+          const discounted = compareAt != null;
+          const off = c.price != null && compareAt != null ? Math.round((1 - c.price / compareAt) * 100) : 0;
           return (
             <button
               key={c.key}
@@ -176,8 +181,8 @@ export function ChoiceCards({ legend, cards, value, onChange }: { legend: string
                 {c.sub && <span className="block text-sm text-foreground/70">{c.sub}</span>}
               </span>
               <span className="flex-none text-right">
-                <span className={`block text-lg font-extrabold ${off > 0 ? "text-sale" : "text-foreground"}`}>{c.price != null ? formatPrice(c.price) : "…"}</span>
-                {off > 0 && <s className="block text-sm text-muted-foreground">{formatPrice(c.was!)}</s>}
+                <span className={`block text-lg font-extrabold ${discounted ? "text-sale" : "text-foreground"}`}>{c.price != null ? formatPrice(c.price) : "…"}</span>
+                {discounted && c.was != null && <s className="block text-sm text-muted-foreground">{formatPrice(c.was)}</s>}
               </span>
             </button>
           );
@@ -203,10 +208,10 @@ export function GlowButton({ children, onClick, disabled, innerRef }: { children
 
 export function RiskBlock() {
   const now = useOfferDate();
-  const { from, to } = deliveryWindow(now);
+  const { locale } = useI18n();
   return (
     <ul className="lift space-y-2 rounded-3xl bg-white p-5 text-base text-foreground">
-      <li className="flex gap-3"><Truck aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>Bezorgd tussen <strong>{formatDeliveryDate(from)}</strong> en <strong>{formatDeliveryDate(to)}</strong>, gratis</span></li>
+      <li className="flex gap-3"><Truck aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>{deliveryBetweenText(now, locale)} · Gratis verzending</span></li>
       <li className="flex gap-3"><RotateCcw aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>Niet tevreden? 30 dagen bedenktijd. Terugsturen naar ons adres in Nederland: je betaalt alleen de Nederlandse verzendkosten.</span></li>
       <li className="flex gap-3"><ShieldCheck aria-hidden className="mt-0.5 h-5 w-5 flex-none" /><span>1 jaar extra garantie bovenop je wettelijke garantie</span></li>
       <li className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
@@ -265,7 +270,10 @@ export function ProductFunnelPanel({
   const bf = isBlackFriday(now);
   const sizePrice = (s: string) => {
     const v = variants.find((x) => partsOf(x).size === s && (partsOf(x).color === color || !color));
-    return v ? <span className="text-sm font-medium text-foreground/60">{formatPrice(parseFloat(v.price.amount))}</span> : null;
+    if (!v) return null;
+    const price = Number(v.price.amount);
+    const was = higherCompareAt(price, v.compareAtPrice ? Number(v.compareAtPrice.amount) : null);
+    return <span className="flex flex-wrap items-center gap-1 text-sm font-medium">· {was != null && <s className="text-muted-foreground">{formatPrice(was)}</s>}<span className={was != null ? "text-sale" : "text-foreground"}>{formatPrice(price)}</span></span>;
   };
 
   return (
@@ -274,7 +282,7 @@ export function ProductFunnelPanel({
       <PriceRow price={price} was={was} label={bf ? "Black Friday" : undefined} />
       <Highlights items={highlights} />
       <Pills label="Kleur" value={color} options={colors} swatch onChange={(c) => onVariantChange(findVariant(variants, c, size))} />
-      <Pills label="Maat" value={size} options={sizes} note={sizes.length > 1 && !/set/.test(size) ? sizePrice : undefined} onChange={(s) => onVariantChange(findVariant(variants, color, s))} />
+      <Pills label={/set/.test(size) ? "Set" : "Maat"} value={size} options={sizes} note={sizePrice} onChange={(s) => onVariantChange(findVariant(variants, color, s))} />
       {offer && (
         <ChoiceCards
           legend="Kies je set"

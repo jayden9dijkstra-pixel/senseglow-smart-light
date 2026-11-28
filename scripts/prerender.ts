@@ -9,7 +9,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "fs";
 import { resolve, dirname } from "path";
-import { ENABLED_PRODUCT_HANDLES } from "../src/lib/productConfig";
+import { ENABLED_PRODUCT_HANDLES, STEP_PRODUCT_HANDLE } from "../src/lib/productConfig";
 import {
   SITE_URL,
   SITE_NAME,
@@ -29,7 +29,8 @@ import { getProductContent } from "../src/lib/productContent";
 import { LANDING_PAGES, landingOfferPrice, offerImage, offerProductHref, type LandingPage } from "../src/lib/landingPages";
 import { WHY_HEADING, WHY_CONTACT_TEXT, whyItems } from "../src/lib/whySenseGlow";
 import { WARRANTY_TEXT } from "../src/lib/productFaqs";
-import { DELIVERY_TEXT } from "../src/lib/delivery";
+import { deliveryBetweenText } from "../src/lib/delivery";
+import { pickDefaultVariant } from "../src/lib/defaultVariant";
 import { USE_CASES, USE_CASE_HEADING } from "../src/lib/angles";
 import { OFFER_TEXT, MIX_NOTE, isOfferProduct } from "../src/lib/quantityOffer";
 import { getProductFaqs, SHIPPING_RETURNS } from "../src/lib/productFaqs";
@@ -108,6 +109,7 @@ const PRODUCT_QUERY = `
         edges { node {
           id title
           price { amount currencyCode }
+          compareAtPrice { amount currencyCode }
           availableForSale
           selectedOptions { name value }
         } }
@@ -292,8 +294,19 @@ function productFallback(handle: string, product: ShopifyProduct | null, locale:
   const parts: string[] = [`<article id="prerendered-product" style="max-width:48rem;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.5">`];
   parts.push(`<h1>${t(title)}</h1>`);
   if (content?.hero.subtitle) parts.push(`<p>${t(content.hero.subtitle)}</p>`);
-  const price = product?.node.priceRange?.minVariantPrice;
-  if (price) parts.push(`<p>${locale === "nl" ? "Vanaf" : locale === "fr" ? "Dès" : "From"} &euro;${escapeHtml(locale === "en" ? parseFloat(price.amount).toFixed(2) : parseFloat(price.amount).toFixed(2).replace(".", ","))}</p>`);
+  const variants = product?.node.variants.edges.map((edge) => edge.node) ?? [];
+  // The existing Wall Lamp funnel initially selects the black 8-lamp variant.
+  const variant = handle === STEP_PRODUCT_HANDLE
+    ? variants.find((v) => v.selectedOptions.some((o) => o.value === "8-delige set") && v.selectedOptions.some((o) => /zwart/i.test(o.value))) ?? variants[0]
+    : product ? pickDefaultVariant(product) : null;
+  const price = variant?.price;
+  if (price) {
+    const amount = Number(price.amount);
+    const was = Number(variant?.compareAtPrice?.amount ?? 0);
+    const money = (value: number) => escapeHtml(new Intl.NumberFormat(locale === "en" ? "en-IE" : locale === "fr" ? "fr-FR" : "nl-NL", { style: "currency", currency: "EUR" }).format(value));
+    parts.push(`<p>${was > amount ? `<s class="text-muted-foreground">${money(was)}</s> ` : ""}<span class="${was > amount ? "text-sale" : "text-foreground"}">${money(amount)}</span></p>`);
+  }
+  parts.push(`<p>${escapeHtml(deliveryBetweenText(new Date(), locale))}</p>`);
   parts.push(placementGuideBonusMarkup(handle));
   if (content?.hero.bullets?.length) parts.push(`<ul>${content.hero.bullets.map((b) => `<li>${t(b)}</li>`).join("")}</ul>`);
   parts.push(whyMarkup([handle], locale));
@@ -393,7 +406,7 @@ function landingFallback(page: LandingPage, products: Record<string, ShopifyProd
       const img = offerImage(o, prod?.node.images?.edges?.map((x) => x.node) ?? []);
       p.push(`<li>${img ? `<img src="${escapeAttr(img.url)}" alt="${escapeAttr(img.altText || o.label)}" width="400" height="400" />` : ""}<h2>${e(o.label)}</h2>${o.note ? `<p>${e(o.note)}</p>` : ""}${o.choices ? `<p>${e(o.choices.join(" of "))}</p>` : ""}${o.stepQuestion && o.stepChoices ? `<p>${e(o.stepQuestion)} ${e(o.stepChoices.map((c) => `${c.label}: ${c.optionValue}`).join(". "))}.</p>` : ""}${o.choiceNote ? `<p>${e(o.choiceNote)}</p>` : ""}<p>${e(offerLine(o, prod))}</p><a href="${escapeAttr(`${SITE_URL}${offerProductHref(o)}`)}">In winkelwagen</a>${placementGuideBonusMarkup(o.handle)}</li>`);
     }
-    p.push(`</ul><p>${e(DELIVERY_TEXT)}</p>`);
+    p.push(`</ul><p>${e(deliveryBetweenText())}</p>`);
     p.push(`<p><a href="${SITE_URL}/retourneren">${e(SUPPORT_TRUST)}</a></p>`);
     p.push(googleRatingMarkup());
   };

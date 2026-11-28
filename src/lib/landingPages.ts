@@ -6,13 +6,12 @@
 import { ANGLES } from "./angles";
 import { isOfferProduct, quoteQty } from "./quantityOffer";
 import { purchaseFaqs, type ProductFaq } from "./productFaqs";
-import { DELIVERY_TEXT, deliveryWindow } from "./delivery";
+import { DELIVERY_TEXT, deliveryBetweenText } from "./delivery";
 import { sceneAlt, type Scene } from "./scenes";
 import {
   PRODUCT_HANDLE,
   STEP_PRODUCT_HANDLE,
   LANTERN_PRODUCT_HANDLE,
-  FLEX_PRODUCT_HANDLE,
 } from "./productConfig";
 
 export interface LandingOffer {
@@ -60,10 +59,7 @@ export function directOfferImage(
 
 /** Eén korte vertrouwensregel met dezelfde 7–14 werkdagen-berekening als elders. */
 export function trapDirectTrust(today: Date = new Date()): string {
-  const { from, to } = deliveryWindow(today);
-  const month = (date: Date) => date.toLocaleDateString("nl-NL", { month: "short" });
-  const start = from.getMonth() === to.getMonth() ? `${from.getDate()}` : `${from.getDate()} ${month(from)}`;
-  return `Bezorgd ${start}–${to.getDate()} ${month(to)} · 30 dagen retour`;
+  return `${deliveryBetweenText(today)} · 30 dagen retour`;
 }
 
 /** Link naar de productpagina die dezelfde scènefoto vooraan houdt. */
@@ -153,16 +149,7 @@ const SPECS: Record<string, SpecTable> = {
       ["Montage", "Twee schroeven"],
     ],
   },
-  flex: {
-    product: "SenseGlow Flex™",
-    rows: [
-      ["Kleuren", "Wit en zwart"],
-      ["Sensor", "Geen, je bedient hem zelf"],
-      ["Bediening", "Touch: tik om te schakelen, vasthouden om te dimmen"],
-      ["Voeding", "USB-C oplaadbaar"],
-      ["Bevestiging", "Magneet + wandbeugel (schroeven inbegrepen)"],
-    ],
-  },
+
 };
 
 const DELIVERY_FAQ: ProductFaq = {
@@ -373,35 +360,6 @@ export const LANDING_PAGES: LandingPage[] = [
     ),
   },
   {
-    path: "/lamp-studentenkamer",
-    title: "Lamp voor je studentenkamer, touch-dimbaar | SenseGlow",
-    description:
-      "De SenseGlow Flex: een touch-dimbare lamp voor je studentenkamer. Magnetische wandbeugel, oplaadbaar via USB-C, warm en koel wit. Gratis verzending NL/BE.",
-    h1: "Lamp voor je studentenkamer",
-    intro: "Een design-lamp boven je bureau of bed. Tik om aan te zetten, houd vast om te dimmen.",
-    offers: [{ id: "flex", handle: FLEX_PRODUCT_HANDLE, label: "SenseGlow Flex™", qty: 1 }],
-    benefits: [
-      "Touch-dimbaar: jij kiest de sfeer",
-      "Magnetische wandbeugel: klik de lamp los om mee te nemen",
-      "Opladen via USB-C, warm en koel wit instelbaar",
-    ],
-    specs: [SPECS.flex],
-    faqs: common(
-      {
-        question: "Heeft de Flex een bewegingssensor?",
-        answer: "Nee, bewust niet. Je bepaalt zelf wanneer het licht aangaat en hoe fel het is.",
-      },
-      {
-        question: "Hoe hang ik de Flex op?",
-        answer: "Met de magnetische wandbeugel. De schroeven zitten erbij. De lamp klikt magnetisch op de beugel, zodat je hem makkelijk loshaalt om op te laden.",
-      },
-      {
-        question: "Hoe werkt touch-dimmen?",
-        answer: "Eén tik is aan, nog een tik is uit. Vasthouden dimt langzaam op of af tot je loslaat.",
-      },
-    ),
-  },
-  {
     path: "/kastverlichting",
     title: "Kastverlichting met sensor, zonder boren | SenseGlow",
     description:
@@ -457,45 +415,6 @@ export const LANDING_PAGES: LandingPage[] = [
     specs: [SPECS.ambient],
     why: true,
     faqs: common(AMBIENT_SENSOR_FAQ, AMBIENT_CHARGE_FAQ, AMBIENT_MOUNT_FAQ),
-  },
-  {
-    path: "/oplaadbare-wandlamp",
-    title: "Oplaadbare wandlamp zonder bekabeling | SenseGlow Flex",
-    description:
-      "Oplaadbare wandlamp met magnetische beugel en touch-dimmer. Geen kabel in de muur. Gratis verzending NL & BE, 30 dagen retour.",
-    h1: "Oplaadbare wandlamp, zonder kabel in de muur",
-    intro: "Hang hem aan de magnetische beugel boven je bed, bureau of boekenplank. Leeg? Even van de beugel, opladen via USB-C en terughangen.",
-    offers: [{ id: "flex-wand", handle: FLEX_PRODUCT_HANDLE, label: "SenseGlow Flex™", qty: 1 }],
-    pickerNote: "Twee naast je bed? 2 lampen = 10% korting.",
-    benefitsHeading: "Zo werkt hij",
-    benefits: [
-      "Touch-bediening: tik voor aan/uit, houd vast om te dimmen",
-      "Warm wit om te ontspannen, koel wit om te focussen",
-      "USB-C oplaadbaar, geen vaste aansluiting nodig",
-      "Magnetische wandbeugel, schroeven inbegrepen",
-    ],
-    sections: [
-      {
-        heading: "Waar hang je hem?",
-        items: [
-          "Bed: een leeslamp die je met één tik aanzet.",
-          "Bureau: fel licht als je werkt, zacht als je klaar bent.",
-          "Boekenplank: warm licht op je boeken en spullen.",
-        ],
-      },
-    ],
-    specs: [{ ...SPECS.flex, rows: SPECS.flex.rows.filter(([k]) => k !== "Sensor") }],
-    why: true,
-    faqs: common(
-      {
-        question: "Hoe hang ik de Flex op?",
-        answer: "Met de magnetische wandbeugel. De schroeven zitten erbij. De lamp klikt magnetisch op de beugel, zodat je hem makkelijk loshaalt om op te laden.",
-      },
-      {
-        question: "Hoe werkt touch-dimmen?",
-        answer: "Eén tik is aan, nog een tik is uit. Vasthouden dimt langzaam op of af tot je loslaat.",
-      },
-    ),
   },
   {
     path: "/tuinhuis-verlichting",

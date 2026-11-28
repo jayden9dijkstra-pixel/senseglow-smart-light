@@ -106,7 +106,7 @@ export function TrapFunnelPanel({ product, title, sub, buttonRef, path, onVarian
           const p = money(v, "price");
           const w = money(v, "compareAtPrice");
           const save = p != null && w != null && w > p ? Math.round(w - p) : 0;
-          return { key: s.value, title: s.title, sub: s.fit, price: p, was: w, badge: s.lamps === 8 && save > 0 ? `Je bespaart €${save}` : undefined };
+          return { key: s.value, title: s.value, sub: s.fit, price: p, was: w, badge: s.lamps === 8 && save > 0 ? `Je bespaart €${save}` : undefined };
         })}
       />
       <GlowButton innerRef={btnRef} onClick={add} disabled={!available}>{label}</GlowButton>
