@@ -45,7 +45,7 @@ function orderImages(images: Img[]): Img[] {
  * Koopblok van de Wall Lamp: setkaarten (4 of 8), kleur, rode prijs uit Shopify (compare-at), één gloedknop.
  * Gebruikt op de trap-advertentiepagina's en op de Wall Lamp-productpagina.
  */
-export function TrapFunnelPanel({ product, title, sub, buttonRef, path, onVariantImage }: { product: ShopifyProduct | undefined; title: string; sub?: string; buttonRef?: React.RefObject<HTMLButtonElement>; path?: string; onVariantImage?: (url: string | null) => void }) {
+export function TrapFunnelPanel({ product, title, sub, buttonRef, path, onVariantImage, onAddRef }: { product: ShopifyProduct | undefined; title: string; sub?: string; buttonRef?: React.RefObject<HTMLButtonElement>; path?: string; onVariantImage?: (url: string | null) => void; onAddRef?: (fn: () => void) => void }) {
   const now = useOfferDate();
   const addItem = useCartStore((s) => s.addItem);
   const variants = useMemo(() => product?.node.variants.edges.map((e) => e.node) ?? [], [product]);
@@ -89,6 +89,8 @@ export function TrapFunnelPanel({ product, title, sub, buttonRef, path, onVarian
     if (!product || !variant || !available) return;
     addItem({ product, variantId: variant.id, variantTitle: variant.title, price: { amount: variant.price.amount, currencyCode: variant.price.currencyCode }, quantity: 1, selectedOptions: variant.selectedOptions });
   };
+  // De herhaalde knop onderaan de productpagina moet dezelfde set en kleur toevoegen als dit paneel.
+  onAddRef?.(add);
 
   const label = !product ? "Laden..." : !variant?.availableForSale ? "Uitverkocht" : `In winkelwagen · ${price != null ? formatPrice(price) : ""}`;
 
