@@ -1,0 +1,10 @@
+title,body,rating,review_date,source,curated,reviewer_name,reviewer_email,product_id,product_handle,reply,reply_date,picture_urls,ip_address,location,status
+TESTDATA,Fictieve testtekst: gaat netjes aan in de gang.,5,12/11/2026,email,ok,Testpersoon Een,test1@example.com,1001,senseglow_ambient_motion_bar,,,https://example.com/testfoto-1.jpg,192.0.2.1,Testdorp,Published
+TESTDATA,"Fictieve testtekst met komma, ""aanhalingstekens""
+en een tweede regel.",4,2026-11-20,sms,ok,Testpersoon van Twee,test2@example.com,1002,senseglow_wall_lamp,,,,,,Published
+TESTDATA,Fictieve testtekst die nog wacht op publicatie.,5,13/11/2026,email,not-yet,Testpersoon Drie,test3@example.com,1001,senseglow_ambient_motion_bar,,,,,,Pending
+TESTDATA,Fictieve testtekst die als spam verborgen is.,1,14/11/2026,email,spam,Testpersoon Vier,test4@example.com,1001,senseglow_ambient_motion_bar,,,,,,Hidden
+TESTDATA,Fictieve testtekst uit een import zonder aankoopbewijs.,5,15/11/2026,import,ok,Testpersoon Vijf,test5@example.com,1003,senseglow_wave,,,,,,Published
+TESTDATA,Fictieve testtekst over een product dat niet meer actief is.,5,16/11/2026,email,ok,Testpersoon Zes,test6@example.com,1004,senseglow_flex,,,,,,Published
+TESTDATA,Fictieve testtekst die gearchiveerd is.,4,17/11/2026,email,ok,Testpersoon Zeven,test7@example.com,1003,senseglow_wave,,,,,,Archived
+TESTDATA,Fictieve testtekst over de buitenlamp.,3,2026-11-25 14:03:00 UTC,email,ok,Testpersoon,test8@example.com,1005,senseglow_solar_lantern,,,,,,Published
