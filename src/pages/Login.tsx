@@ -5,23 +5,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Seo } from "@/components/seo/Seo";
+import { safeNext } from "@/lib/safeNext";
 
-
-function safeNext(raw: string | null): string {
-  if (!raw) return "/";
-  try {
-    // Only accept same-origin relative paths.
-    if (!raw.startsWith("/") || raw.startsWith("//")) return "/";
-    return raw;
-  } catch {
-    return "/";
-  }
-}
 
 export default function Login() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const next = safeNext(params.get("next"));
+  const next = safeNext(params.get("next"), window.location.origin);
 
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
