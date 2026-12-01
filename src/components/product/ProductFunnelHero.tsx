@@ -64,7 +64,8 @@ export function ProductFunnelHero({
       selectedOptions: current.selectedOptions,
     });
   };
-  onAddRef?.(add);
+  // Wall Lamp: het TrapFunnelPanel kiest zelf set en kleur en registreert zijn eigen add.
+  if (handle !== STEP_PRODUCT_HANDLE) onAddRef?.(add);
 
   useEffect(() => {
     const el = btnRef.current;
@@ -83,7 +84,7 @@ export function ProductFunnelHero({
           <FunnelGallery images={images} title={product.node.title} chips={CHIPS[handle] ?? []} activeUrl={pickedImage} compact={handle === STEP_PRODUCT_HANDLE} mobileAspect={handle === STEP_PRODUCT_HANDLE ? "aspect-[5/2]" : "aspect-square"} />
         </div>
         {handle === STEP_PRODUCT_HANDLE ? (
-          <TrapFunnelPanel product={product} title={cleanTitle(product.node.title)} sub={subtitle} buttonRef={btnRef} onVariantImage={setPickedImage} />
+          <TrapFunnelPanel product={product} title={cleanTitle(product.node.title)} sub={subtitle} buttonRef={btnRef} onVariantImage={setPickedImage} onAddRef={onAddRef} />
         ) : (
           <ProductFunnelPanel
             product={product}
