@@ -72,13 +72,12 @@ const ORDER_QUERY = `
                 variantTitle
                 quantity
                 image { url altText }
-                originalTotalSet { shopMoney { amount currencyCode } }
               }
             }
           }
           fulfillments {
             status
-            trackingInfo { number url company }
+            trackingInfo { number url }
             estimatedDeliveryAt
             createdAt
           }
@@ -208,7 +207,7 @@ Deno.serve(async (req) => {
       .find((n: any) => {
         const candidates = [n?.email, n?.customer?.email]
           .filter((v: unknown): v is string => typeof v === "string")
-          .map((v) => v.toLowerCase());
+          .map((v) => v.trim().toLowerCase());
         return candidates.includes(wanted);
       });
     if (!node) {
@@ -226,11 +225,22 @@ Deno.serve(async (req) => {
         createdAt: node.createdAt,
         fulfillmentStatus: node.displayFulfillmentStatus ?? null,
         financialStatus: node.displayFinancialStatus ?? null,
-        // Bewust geen naam, adres, producten of bedrag: het e-mailadres is
-        // niet geverifieerd, dus alleen status en track & trace.
+        // Bewust geen naam, adres, prijzen of bedrag: het e-mailadres is
+        // niet geverifieerd. Van de producten alleen titel, variant, aantal
+        // en afbeelding.
         total: null,
         shippingAddress: null,
-        items: [],
+        items: (node.lineItems?.edges ?? [])
+          .map((e: any) => e?.node)
+          .filter((item: any) => item && typeof item.title === "string")
+          .map((item: any) => ({
+            title: item.title,
+            variantTitle: item.variantTitle ?? null,
+            quantity: typeof item.quantity === "number" ? item.quantity : 1,
+            image: item.image?.url ?? null,
+            imageAlt: item.image?.altText ?? null,
+            total: null,
+          })),
         fulfillment: fulfillment
           ? {
               status: fulfillment.status ?? null,
@@ -238,7 +248,7 @@ Deno.serve(async (req) => {
               estimatedDeliveryAt: fulfillment.estimatedDeliveryAt ?? null,
               trackingNumber: tracking?.number ?? null,
               trackingUrl: tracking?.url ?? null,
-              carrier: tracking?.company ?? null,
+              // De ruwe vervoerdersnaam uit Shopify gaat nooit naar de pagina.
             }
           : null,
       },

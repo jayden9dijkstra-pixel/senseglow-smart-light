@@ -22,3 +22,4 @@
 - Own site micro-events use trackSiteEvent and funnelEventCounts; gclid reads existing attribution only with existing granted ad consent, and admin reads stay OAuth/RLS-scoped; why: product interactions must share the existing event chain without changing checkout or consent behavior.
 - Remove unsupported upstream fall statistics through safetyCopy.ts before catalog descriptions reach the UI, prerender or MCP; why: upstream product copy cannot reintroduce removed claims.
 - Return policy, short promises and their translations live in purchaseTrust.ts and reuse RETURN_DAYS; why: client, prerender and language variants must not diverge about return costs.
+- Order tracking copy, input normalisation and the overdue rule live in src/lib/orderTracking.ts; order-lookup returns items without prices and never the carrier name; why: the e-mail is unverified and raw carrier names confuse customers.

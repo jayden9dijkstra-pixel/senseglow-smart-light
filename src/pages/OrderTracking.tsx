@@ -13,6 +13,15 @@ import {
   RefreshCw,
   ExternalLink,
 } from "lucide-react";
+import {
+  DELIVERY_OVERDUE_TEXT,
+  TRACKING_NOT_SCANNED_TEXT,
+  TRACKING_SHIPPING_TEXT,
+  isDeliveryOverdue,
+  normalizeEmail,
+  normalizeOrderNumber,
+  orderDeliveryWindow,
+} from "@/lib/orderTracking";
 
 /* ------------------------------------------------------------------ types */
 
@@ -51,7 +60,6 @@ interface OrderData {
     estimatedDeliveryAt: string | null;
     trackingNumber: string | null;
     trackingUrl: string | null;
-    carrier: string | null;
   } | null;
 }
 
@@ -60,8 +68,6 @@ type ViewState = "form" | "loading" | "found" | "notfound";
 /* -------------------------------------------------------------- helpers */
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const normalizeOrderNumber = (raw: string) => raw.replace(/\D/g, "");
 
 const formatMoney = (money: Money | null) => {
   if (!money) return "";
@@ -79,18 +85,7 @@ const formatDate = (iso: string) =>
   });
 
 const formatShortDate = (date: Date) =>
-  date.toLocaleDateString("nl-NL", { day: "numeric", month: "long" });
-
-const addBusinessDays = (start: Date, days: number) => {
-  const result = new Date(start);
-  let added = 0;
-  while (added < days) {
-    result.setDate(result.getDate() + 1);
-    const day = result.getDay();
-    if (day !== 0 && day !== 6) added += 1;
-  }
-  return result;
-};
+  date.toLocaleDateString("nl-NL", { timeZone: "Europe/Amsterdam", day: "numeric", month: "long" });
 
 type StatusKey = "received" | "preparing" | "shipped" | "transit" | "delivered";
 
@@ -172,12 +167,12 @@ const OrderTracking = () => {
     const normalized = normalizeOrderNumber(orderNumber);
 
     if (!normalized) nextErrors.orderNumber = "Vul je ordernummer in, bijvoorbeeld #1003.";
-    if (!EMAIL_RE.test(email.trim())) nextErrors.email = "Vul een geldig e-mailadres in.";
+    if (!EMAIL_RE.test(normalizeEmail(email))) nextErrors.email = "Vul een geldig e-mailadres in.";
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    lookup(normalized, email.trim());
+    lookup(normalized, normalizeEmail(email));
   };
 
   const reset = () => {
@@ -290,7 +285,7 @@ const OrderTracking = () => {
                 {view === "found" && order && (
                   <OrderResult
                     order={order}
-                    onRetry={() => lookup(normalizeOrderNumber(orderNumber), email.trim())}
+                    onRetry={() => lookup(normalizeOrderNumber(orderNumber), normalizeEmail(email))}
                     onBack={reset}
                   />
                 )}
@@ -325,9 +320,11 @@ const OrderResult = ({
 }) => {
   const status = resolveStatus(order);
   const activeStep = STATUS_STEP[status];
-  const created = new Date(order.createdAt);
-  const from = addBusinessDays(created, 7);
-  const to = addBusinessDays(created, 14);
+  const { from, to } = orderDeliveryWindow(order.createdAt);
+  const overdue = isDeliveryOverdue(order.createdAt, status === "delivered");
+  const items = order.items ?? [];
+  const showNotScanned =
+    (status === "transit" || status === "shipped") && !!order.fulfillment?.trackingNumber;
 
   const badgeClass =
     status === "delivered" || status === "shipped" || status === "transit"
@@ -400,13 +397,14 @@ const OrderResult = ({
         })}
       </ol>
 
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className={`grid gap-8 ${items.length > 0 ? "md:grid-cols-2" : ""}`}>
+        {items.length > 0 && (
         <div>
           <h2 className="text-[11px] uppercase tracking-[0.25em] text-foreground/70 mb-4">
             Bestelde items
           </h2>
           <ul className="space-y-4">
-            {order.items.map((item, index) => (
+            {items.map((item, index) => (
               <li key={`${item.title}-${index}`} className="flex gap-4">
                 {item.image ? (
                   <img
@@ -425,9 +423,11 @@ const OrderResult = ({
                   )}
                   <p className="text-sm text-foreground/75 tabular-nums">Aantal: {item.quantity}</p>
                 </div>
-                <span className="text-sm tabular-nums text-foreground/70">
-                  {formatMoney(item.total)}
-                </span>
+                {item.total && (
+                  <span className="text-sm tabular-nums text-foreground/70">
+                    {formatMoney(item.total)}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -438,6 +438,7 @@ const OrderResult = ({
             </div>
           )}
         </div>
+        )}
 
         <div>
           <h2 className="text-[11px] uppercase tracking-[0.25em] text-foreground/70 mb-4">
@@ -445,8 +446,8 @@ const OrderResult = ({
           </h2>
           <dl className="space-y-4 text-sm">
             <div>
-              <dt className="text-foreground/75">Verzendmethode</dt>
-              <dd className="text-foreground">{order.fulfillment?.carrier?.trim() || "Vervoerder"}</dd>
+              <dt className="text-foreground/75">Verzending</dt>
+              <dd className="text-foreground">{TRACKING_SHIPPING_TEXT}</dd>
             </div>
             <div>
               <dt className="text-foreground/75">Track en trace</dt>
@@ -468,13 +469,20 @@ const OrderResult = ({
                 ) : (
                   <span className="text-foreground/75">Wordt binnenkort toegevoegd</span>
                 )}
+                {showNotScanned && (
+                  <p className="mt-2 text-foreground/75 leading-relaxed">{TRACKING_NOT_SCANNED_TEXT}</p>
+                )}
               </dd>
             </div>
             <div>
               <dt className="text-foreground/75">Geschatte levering</dt>
-              <dd className="text-foreground tabular-nums">
-                {formatShortDate(from)} tot {formatShortDate(to)}
-              </dd>
+              {overdue ? (
+                <dd className="text-foreground leading-relaxed">{DELIVERY_OVERDUE_TEXT}</dd>
+              ) : (
+                <dd className="text-foreground tabular-nums">
+                  {formatShortDate(from)} tot {formatShortDate(to)}
+                </dd>
+              )}
             </div>
             {order.shippingAddress && (
               <div>
