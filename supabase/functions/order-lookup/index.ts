@@ -1,4 +1,5 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { pickAllowedTracking } from "./tracking.ts";
 
 const ALLOWED_ORIGINS = [
   "https://senseglow.shop",
@@ -77,7 +78,7 @@ const ORDER_QUERY = `
           }
           fulfillments {
             status
-            trackingInfo { number url }
+            trackingInfo { number url company }
             estimatedDeliveryAt
             createdAt
           }
@@ -216,7 +217,8 @@ Deno.serve(async (req) => {
     }
 
     const fulfillment = Array.isArray(node.fulfillments) ? node.fulfillments[0] : null;
-    const tracking = fulfillment?.trackingInfo?.[0] ?? null;
+    // Alleen track & trace van een NL/BE-vervoerder; anders null.
+    const tracking = pickAllowedTracking(node.fulfillments);
 
     const payload = {
       found: true,
@@ -246,8 +248,8 @@ Deno.serve(async (req) => {
               status: fulfillment.status ?? null,
               createdAt: fulfillment.createdAt ?? null,
               estimatedDeliveryAt: fulfillment.estimatedDeliveryAt ?? null,
-              trackingNumber: tracking?.number ?? null,
-              trackingUrl: tracking?.url ?? null,
+              trackingNumber: tracking?.trackingNumber ?? null,
+              trackingUrl: tracking?.trackingUrl ?? null,
               // De ruwe vervoerdersnaam uit Shopify gaat nooit naar de pagina.
             }
           : null,

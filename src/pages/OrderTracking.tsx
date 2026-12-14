@@ -16,6 +16,7 @@ import {
 import {
   DELIVERY_OVERDUE_TEXT,
   TRACKING_NOT_SCANNED_TEXT,
+  TRACKING_ON_ITS_WAY_TEXT,
   TRACKING_SHIPPING_TEXT,
   isDeliveryOverdue,
   normalizeEmail,
@@ -323,8 +324,8 @@ const OrderResult = ({
   const { from, to } = orderDeliveryWindow(order.createdAt);
   const overdue = isDeliveryOverdue(order.createdAt, status === "delivered");
   const items = order.items ?? [];
-  const showNotScanned =
-    (status === "transit" || status === "shipped") && !!order.fulfillment?.trackingNumber;
+  const inTransit = status === "transit" || status === "shipped";
+  const showNotScanned = inTransit && !!order.fulfillment?.trackingNumber;
 
   const badgeClass =
     status === "delivered" || status === "shipped" || status === "transit"
@@ -466,6 +467,8 @@ const OrderResult = ({
                   <span className="tabular-nums text-foreground">
                     {order.fulfillment.trackingNumber}
                   </span>
+                ) : inTransit ? (
+                  <span className="text-foreground leading-relaxed">{TRACKING_ON_ITS_WAY_TEXT}</span>
                 ) : (
                   <span className="text-foreground/75">Wordt binnenkort toegevoegd</span>
                 )}
@@ -501,7 +504,7 @@ const OrderResult = ({
             )}
           </dl>
 
-          {!order.fulfillment?.trackingNumber && (
+          {!order.fulfillment?.trackingNumber && !inTransit && (
             <p className="mt-4 rounded-[10px] border border-glow/15 bg-glow/5 p-4 text-sm text-foreground/70 leading-relaxed">
               Je bestelling is bevestigd en wordt door onze leverancier voorbereid. Je track en trace
               verschijnt hier binnen 48 uur.

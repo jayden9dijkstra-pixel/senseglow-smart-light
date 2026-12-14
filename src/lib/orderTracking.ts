@@ -7,6 +7,9 @@ export const DELIVERY_OVERDUE_TEXT =
 export const TRACKING_NOT_SCANNED_TEXT =
   "Zie je nog geen updates bij de vervoerder? Dan is je pakket aangemeld, maar nog niet gescand. Updates verschijnen automatisch zodra het pakket gescand wordt.";
 
+export const TRACKING_ON_ITS_WAY_TEXT =
+  "Je pakket is onderweg naar Nederland. Zodra het in Nederland is, verschijnt hier je PostNL track & trace.";
+
 /** "1009", "#1009" en " #1009 " geven allemaal "1009". */
 export const normalizeOrderNumber = (raw: string) => raw.replace(/\D/g, "");
 
